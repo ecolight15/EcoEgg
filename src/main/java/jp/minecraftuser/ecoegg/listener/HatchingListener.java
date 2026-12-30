@@ -186,6 +186,22 @@ public class HatchingListener extends ListenerFrame {
         // MOBたまご生成
         //----------------------------------------------------------------------
         event.setCancelled(true);
+
+        // 魔道書が1冊なら手の中で卵に置き換わる。それ以外は空きが必要なので、保存やアイテムのドロップより先に調べる
+        int ii = 0;
+        if (itemStack.getAmount() != 1) {
+            for (ItemStack i : playerInventory.getContents()) {
+                if (i == null) {
+                    break;
+                }
+                ii++;
+            }
+            if (ii == playerInventory.getSize()) {
+                Utl.sendPluginMessage(plg, player, ChatColor.AQUA + "インベントリに空きが無いので使用できません");
+                return;
+            }
+        }
+
         ItemStack egg;
 
         egg = new ItemStack(Material.matchMaterial("minecraft:" + entity.getType().getName() + "_spawn_egg"));//雑い
@@ -205,24 +221,10 @@ public class HatchingListener extends ListenerFrame {
         if (itemStack.getAmount() == 1) {
             playerInventory.setItemInMainHand(egg);
         } else {
-            // アイテムスロットに空きがなければ
-            int ii = 0;
-            for (ItemStack i : playerInventory.getContents()) {
-                if (i == null) {
-                    break;
-                }
-                ii++;
-            }
-            if (ii == playerInventory.getSize()) {
-                Utl.sendPluginMessage(plg, player, ChatColor.AQUA + "インベントリに空きが無いので使用できません");
-
-                return;
-            } else {
-                itemStack.setAmount(itemStack.getAmount() - 1);
-                player.getInventory().setItemInMainHand(itemStack);
-                playerInventory.setItem(ii, egg);
-                player.getInventory().getItem(ii).setAmount(1);
-            }
+            itemStack.setAmount(itemStack.getAmount() - 1);
+            player.getInventory().setItemInMainHand(itemStack);
+            playerInventory.setItem(ii, egg);
+            player.getInventory().getItem(ii).setAmount(1);
         }
         Date date = new Date();
         SimpleDateFormat sdf1 = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
@@ -230,6 +232,7 @@ public class HatchingListener extends ListenerFrame {
         save.saveGen(player.getName(), entity.getType().name(), sdf1.format(date), plg.getDescription().getVersion());
         save.setDate(date.getTime());
 
+        saveMob.dropItems();
         le.remove();
         player.getWorld().strikeLightningEffect(loc);
 

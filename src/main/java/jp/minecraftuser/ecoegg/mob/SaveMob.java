@@ -9,6 +9,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
@@ -150,25 +151,27 @@ public class SaveMob {
         save.setTropicalFishPatternColor(tropicalFish.getPatternColor());
     }
 
-    private void saveHorse() {
-        AbstractHorse horse = (AbstractHorse) entity;
-        // 装備とインベントリ内アイテムドロップ
-        for (ItemStack i : horse.getEquipment().getArmorContents()) {
-            if (i.getType() == Material.AIR) continue;
-            entity.getWorld().dropItem(loc, i);
+    /**
+     * 馬の仲間の装備と荷物を地面に落とす。
+     * 落とした後にMOBが残るとアイテムが増えるので、保存の途中では呼ばず、MOBを消す直前に1回だけ呼ぶ。
+     * 鞍と馬鎧もインベントリに入っているので、装備欄からは落とさない（馬鎧が2個になる）
+     */
+    public void dropItems() {
+        if (!(entity instanceof AbstractHorse)) return;
+        Inventory inventory = ((AbstractHorse) entity).getInventory();
+        List<ItemStack> items = new LinkedList<>();
+        for (ItemStack item : inventory.getContents()) {
+            if (item == null || item.getType() == Material.AIR) continue;
+            items.add(item.clone());
         }
-        for (ItemStack item : horse.getInventory().getContents()) {
-            if (item == null) {
-                continue;
-            }
-            if (item.getType() == Material.AIR) continue;
-            if (loc == null) {
-                return;
-            }
+        inventory.clear();
+        for (ItemStack item : items) {
             entity.getWorld().dropItem(loc, item);
         }
+    }
 
-        // 保存
+    private void saveHorse() {
+        AbstractHorse horse = (AbstractHorse) entity;
         save.setMaxDomestication(horse.getMaxDomestication());
         save.setDomestication(horse.getDomestication());
         if (horse instanceof Horse) {
