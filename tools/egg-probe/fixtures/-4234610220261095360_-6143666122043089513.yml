@@ -1,0 +1,47 @@
+used: false
+mobid: 54
+name: ぞんび
+maxhealth: 20.0
+health: 20.0
+child: true
+entityequipment:
+- helmet:
+    v: 3700
+    type: IRON_HELMET
+    meta:
+      ==: ItemMeta
+      meta-type: ARMOR
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 2
+  chestPlate:
+    v: 3700
+    type: AIR
+  leggings:
+    v: 3700
+    type: AIR
+  boots:
+    v: 3700
+    type: AIR
+  mainHand:
+    v: 3700
+    type: IRON_SWORD
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      enchants:
+        DURABILITY: 3
+  offHand:
+    v: 3700
+    type: AIR
+potioneffectlist:
+- effect: minecraft:strength
+  duration: 999999
+  amplifier: 1
+  ambient: true
+  has-particles: true
+  has-icon: true
+gen_user: Tester
+gen_type: ZOMBIE
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

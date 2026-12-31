@@ -1,5 +1,6 @@
 package jp.minecraftuser.ecoegg.mob;
 
+import jp.minecraftuser.ecoegg.EcoEggUtil;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 
@@ -27,7 +28,7 @@ public class InfoMob {
         Utl.sendPluginMessage(plg, player, "===== " + entity.getType() + "ステータス表示 =====");
         Utl.sendPluginMessage(plg, player, "EntityName:" + entity.getType());
         Utl.sendPluginMessage(plg, player, "CustomName:" + entity.getCustomName());
-        Utl.sendPluginMessage(plg, player, "MaxHealth:" + entity.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
+        Utl.sendPluginMessage(plg, player, "MaxHealth:" + entity.getAttribute(Attribute.MAX_HEALTH).getBaseValue());
         Utl.sendPluginMessage(plg, player, "Health:" + entity.getHealth());
 
         if (entity instanceof Zombie) {
@@ -75,17 +76,32 @@ public class InfoMob {
         if (entity instanceof Frog) {
             showFrog();
         }
+        if (entity instanceof Cow) {
+            showCow();
+        }
+        if (entity instanceof Pig) {
+            showPig();
+        }
+        if (entity instanceof Chicken) {
+            showChicken();
+        }
+        if (entity instanceof ZombieNautilus) {
+            showZombieNautilus();
+        }
+        if (entity instanceof Salmon) {
+            showSalmon();
+        }
 
         if (entity instanceof Tameable) {
             showOwner();
         }
-        if (entity instanceof Animals) {
-            showAnimal();
+        if (entity instanceof Ageable && !(entity instanceof Zombie)) {
+            showAge();
         }
         if (entity instanceof Villager) {
             showVillager();
         }
-        if (entity instanceof Zombie || entity instanceof Skeleton) {
+        if (EcoEggUtil.savesEquipment(entity)) {
             showEntityEquipment();
         }
         showPotionEffect();
@@ -126,6 +142,32 @@ public class InfoMob {
         Wolf wolf = (Wolf) entity;
         Utl.sendPluginMessage(plg, player, "Color:" + wolf.getCollarColor().name());
         Utl.sendPluginMessage(plg, player, "Angry:" + wolf.isAngry());
+        Utl.sendPluginMessage(plg, player, "Variant:" + wolf.getVariant().getKey());
+    }
+
+    private void showCow() {
+        Cow cow = (Cow) entity;
+        Utl.sendPluginMessage(plg, player, "Variant:" + cow.getVariant().getKey());
+    }
+
+    private void showPig() {
+        Pig pig = (Pig) entity;
+        Utl.sendPluginMessage(plg, player, "Variant:" + pig.getVariant().getKey());
+    }
+
+    private void showChicken() {
+        Chicken chicken = (Chicken) entity;
+        Utl.sendPluginMessage(plg, player, "Variant:" + chicken.getVariant().getKey());
+    }
+
+    private void showZombieNautilus() {
+        ZombieNautilus zombieNautilus = (ZombieNautilus) entity;
+        Utl.sendPluginMessage(plg, player, "Variant:" + zombieNautilus.getVariant().getKey());
+    }
+
+    private void showSalmon() {
+        Salmon salmon = (Salmon) entity;
+        Utl.sendPluginMessage(plg, player, "Variant:" + salmon.getVariant().name());
     }
 
     private void showOcelot() {
@@ -165,8 +207,8 @@ public class InfoMob {
 
         }
         Utl.sendPluginMessage(plg, player, "Variant:" + horse.getVariant().name());
-        Utl.sendPluginMessage(plg, player, "JumpStrength:" + horse.getAttribute(Attribute.HORSE_JUMP_STRENGTH).getBaseValue());
-        Utl.sendPluginMessage(plg, player, "Speed:" + horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).getBaseValue());
+        Utl.sendPluginMessage(plg, player, "JumpStrength:" + horse.getAttribute(Attribute.JUMP_STRENGTH).getBaseValue());
+        Utl.sendPluginMessage(plg, player, "Speed:" + horse.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue());
     }
 
     private void showEntityEquipment() {
@@ -176,9 +218,8 @@ public class InfoMob {
         Utl.sendPluginMessage(plg, player, "ChestPlate:" + entityEquipment.getChestplate().getType().name());
         Utl.sendPluginMessage(plg, player, "Leggings:" + entityEquipment.getLeggings().getType().name());
         Utl.sendPluginMessage(plg, player, "Boots:" + entityEquipment.getBoots().getType().name());
-        Utl.sendPluginMessage(plg, player, "MainHand:" + entityEquipment.getHelmet().getType().name());
-        Utl.sendPluginMessage(plg, player, "OffHand:" + entityEquipment.getItemInMainHand().getType().name());
-        Utl.sendPluginMessage(plg, player, "Helmet:" + entityEquipment.getItemInOffHand().getType().name());
+        Utl.sendPluginMessage(plg, player, "MainHand:" + entityEquipment.getItemInMainHand().getType().name());
+        Utl.sendPluginMessage(plg, player, "OffHand:" + entityEquipment.getItemInOffHand().getType().name());
         Utl.sendPluginMessage(plg, player, "----装備品ここまで----");
 
 
@@ -201,12 +242,13 @@ public class InfoMob {
         Utl.sendPluginMessage(plg, player, "----トレード内容ここまで----");
 
         try {
-            Utl.sendPluginMessage(plg, player, "Profession:" + villager.getProfession());
+            Utl.sendPluginMessage(plg, player, "Profession:" + villager.getProfession().getKey());
         } catch (IllegalArgumentException e) {
             Utl.sendPluginMessage(plg, player, "旧タイプの村人な為､職業を取得できませんでした");
             Utl.sendPluginMessage(plg, player, "取引を更新すると職業を取得できます");
             return;
         }
+        Utl.sendPluginMessage(plg, player, "VillagerType:" + villager.getVillagerType().getKey());
         Utl.sendPluginMessage(plg, player, "VillagerExperience" + villager.getVillagerExperience());
         Utl.sendPluginMessage(plg, player, "VillagerLevel:" + villager.getVillagerLevel());
 
@@ -224,7 +266,7 @@ public class InfoMob {
 
     private void showCat() {
         Cat cat = (Cat) entity;
-        Utl.sendPluginMessage(plg, player, "CatType:" + cat.getCatType());
+        Utl.sendPluginMessage(plg, player, "CatType:" + cat.getCatType().getKey());
         Utl.sendPluginMessage(plg, player, "Color:" + cat.getCollarColor());
     }
 
@@ -241,7 +283,7 @@ public class InfoMob {
 
     private void showFrog() {
         Frog frog = (Frog) entity;
-        Utl.sendPluginMessage(plg, player, "Variant:" + frog.getVariant());
+        Utl.sendPluginMessage(plg, player, "Variant:" + frog.getVariant().getKey());
     }
 
     private void showFox() {
@@ -274,10 +316,11 @@ public class InfoMob {
 
     }
 
-    private void showAnimal() {
-        Animals animals = (Animals) entity;
-        Utl.sendPluginMessage(plg, player, "Age:" + animals.getAge());
-        Utl.sendPluginMessage(plg, player, "isChild:" + !animals.isAdult());
+    private void showAge() {
+        Ageable ageable = (Ageable) entity;
+        Utl.sendPluginMessage(plg, player, "Age:" + ageable.getAge());
+        Utl.sendPluginMessage(plg, player, "isChild:" + !ageable.isAdult());
+        Utl.sendPluginMessage(plg, player, "AgeLock:" + ageable.getAgeLock());
     }
 
 }

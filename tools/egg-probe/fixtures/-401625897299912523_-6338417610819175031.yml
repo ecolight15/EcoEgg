@@ -1,0 +1,6 @@
+used: false
+mobid: 54
+name: ボス
+maxhealth: 2048.0
+health: 2048.0
+child: false

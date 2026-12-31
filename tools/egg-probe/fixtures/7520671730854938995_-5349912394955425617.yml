@@ -1,0 +1,14 @@
+used: false
+mobid: 101
+maxhealth: 3.0
+health: 3.0
+rabbittype: GOLD
+child: false
+age: 0
+bleed: true
+potioneffectlist: []
+gen_user: Tester
+gen_type: RABBIT
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

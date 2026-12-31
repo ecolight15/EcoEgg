@@ -1,0 +1,19 @@
+used: false
+mobid: 31
+maxhealth: 25.0
+health: 25.0
+maxdomestication: 100
+domestication: 0
+jumpstrength: 0.5
+variant: DONKEY
+speed: 0.17499999701976776
+bleed: true
+tamed: false
+child: false
+age: 0
+potioneffectlist: []
+gen_user: Tester
+gen_type: DONKEY
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

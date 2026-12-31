@@ -1,0 +1,19 @@
+used: false
+mobid: 29
+maxhealth: 15.0
+health: 15.0
+maxdomestication: 100
+domestication: 0
+jumpstrength: 0.6522740693344786
+variant: UNDEAD_HORSE
+speed: 0.20000000298023224
+bleed: true
+tamed: false
+child: false
+age: 0
+potioneffectlist: []
+gen_user: Tester
+gen_type: ZOMBIE_HORSE
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

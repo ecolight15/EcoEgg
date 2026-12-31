@@ -1,0 +1,21 @@
+used: false
+mobid: 103
+maxhealth: 26.0
+health: 26.0
+maxdomestication: 30
+domestication: 0
+color: BROWN
+strength: 2
+jumpstrength: 0.5
+variant: LLAMA
+speed: 0.17499999701976776
+bleed: true
+tamed: false
+child: false
+age: 0
+potioneffectlist: []
+gen_user: Tester
+gen_type: LLAMA
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

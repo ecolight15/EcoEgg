@@ -7,6 +7,7 @@ import jp.minecraftuser.ecoframework.CommandFrame;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 /**
  * ece eggコマンドクラス
@@ -41,16 +42,15 @@ public class EceBookUpdateCommand extends CommandFrame {
     @Override
     public boolean worker(CommandSender sender, String[] args) {
         Player player = ((Player)sender);
-        int eceBookCount = 0;
-        for (ItemStack itemStack : player.getInventory()) {
+        // 同じ欄の中で入れ替える（空きが無いときに本が消えないように）
+        PlayerInventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getSize(); i++) {
+            ItemStack itemStack = inventory.getItem(i);
             if (((EcoEgg) plg).isBook(itemStack)) {
-                eceBookCount += itemStack.getAmount();
-                itemStack.setAmount(0);
+                ItemStack book = ((EcoEgg) plg).makeBook();
+                book.setAmount(itemStack.getAmount());
+                inventory.setItem(i, book);
             }
-        }
-        for (int i = 0; i < eceBookCount; i++){
-            ItemStack itemStack = ((EcoEgg) plg).makeBook();
-            player.getInventory().addItem(itemStack);
         }
         return true;
     }

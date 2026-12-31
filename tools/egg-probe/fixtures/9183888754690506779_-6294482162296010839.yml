@@ -1,0 +1,17 @@
+used: false
+mobid: -1
+maxhealth: 10.0
+health: 10.0
+cattype: ALL_BLACK
+collar: LIME
+tamed: true
+child: false
+age: 0
+bleed: true
+potioneffectlist: []
+gen_user: Tester
+gen_type: CAT
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0
+owner: Tester

@@ -77,8 +77,8 @@ public class CommandListener extends ListenerFrame {
                             Utl.sendPluginMessage(plg, player, "ジャンプ力[" + horse.getJumpStrength() + "]を設定しました");
                             break;
                         case SPEED:
-                            horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(param.getVal());
-                            Utl.sendPluginMessage(plg, player, "スピード[" + horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).getBaseValue() + "]を設定しました");
+                            horse.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(param.getVal());
+                            Utl.sendPluginMessage(plg, player, "スピード[" + horse.getAttribute(Attribute.MOVEMENT_SPEED).getBaseValue() + "]を設定しました");
                             break;
                         case HEALTH:
                             horse.setMaxHealth(param.getVal());

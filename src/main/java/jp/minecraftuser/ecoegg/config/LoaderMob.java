@@ -1,12 +1,18 @@
 
 package jp.minecraftuser.ecoegg.config;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import jp.minecraftuser.ecoegg.EcoEgg;
+import jp.minecraftuser.ecoegg.EcoEggNames;
+import jp.minecraftuser.ecoegg.Version;
+import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
+import org.bukkit.Registry;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.*;
 
@@ -20,13 +26,20 @@ public class LoaderMob extends LoaderYaml {
     private EcoEgg plg = null;
     private FileConfiguration list = null;
 
-    public LoaderMob(EcoEgg plg, UUID id) {
+    /**
+     * コンストラクタ（読み込みだけを行い、ファイルは作成・変更しない）
+     * @param plg プラグインインスタンス
+     * @param id 卵のUUID
+     * @param allowNew ファイルが無いときに新規の卵として扱うなら true（卵化のみ）、無ければ例外にするなら false（孵化・情報表示）
+     * @throws IOException 読み込みに失敗した場合（allowNew が false でファイルが無い場合を含む）
+     * @throws InvalidConfigurationException 書式が壊れている場合
+     */
+    public LoaderMob(EcoEgg plg, UUID id, boolean allowNew) throws IOException, InvalidConfigurationException {
         super(plg, "" + id.getMostSignificantBits() + "_" + id.getLeastSignificantBits() + ".yml");
         this.plg = plg;
-        reloadCnf();
+        reloadCnfStrict(allowNew);
         list = getCnf();
         list.options().copyDefaults(true);
-        saveCnf();
     }
 
     public void saveGen(String name, String type, String date, String version) {
@@ -109,6 +122,34 @@ public class LoaderMob extends LoaderYaml {
 
     public void setOwner(String str) {
         list.set("owner", str);
+        saveCnf();
+    }
+
+    /**
+     * 飼い主の UUID。項目が無い旧卵は null（名前で探す）
+     */
+    public UUID getOwnerUuid() {
+        return getUuid("owneruuid");
+    }
+
+    public void setOwnerUuid(UUID uuid) {
+        setUuid("owneruuid", uuid);
+    }
+
+    private UUID getUuid(String item) {
+        String value = list.getString(item);
+        if (value == null) {
+            return null;
+        }
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(item + " の値が不正です value=" + value, e);
+        }
+    }
+
+    private void setUuid(String item, UUID uuid) {
+        list.set(item, uuid == null ? null : uuid.toString());
         saveCnf();
     }
 
@@ -229,6 +270,16 @@ public class LoaderMob extends LoaderYaml {
         saveCnf();
     }
 
+    /** プレイヤーを信頼しているヤマネコか。記録が無い旧卵は false */
+    public boolean getTrusting() {
+        return list.getBoolean("trusting");
+    }
+
+    public void setTrusting(boolean trusting) {
+        list.set("trusting", trusting);
+        saveCnf();
+    }
+
     public boolean getPower() {
         return list.getBoolean("power");
     }
@@ -343,11 +394,50 @@ public class LoaderMob extends LoaderYaml {
     }
 
     public Villager.Profession getVillagerProfession() {
-        return Villager.Profession.valueOf(list.getString("villagerprofession"));
+        return EcoEggNames.lookup("villagerprofession", list.getString("villagerprofession"), Registry.VILLAGER_PROFESSION);
+    }
+
+    /**
+     * 職業はあるが、一度も取引していない（レベル1・経験値0）村人か。
+     * この村人は、職業ブロックと結び付いていないと、孵化した直後に職業と取引を失う
+     * @return 当てはまるときは職業の名前（"librarian" の形）。それ以外は null
+     */
+    public String getUntradedVillagerProfession() {
+        // 村人以外と、旧形式の卵は対象外（旧形式は孵化のときに職業を復元しない）
+        if (!"VILLAGER".equals(getGenType()) || getPluginVersion() == null) return null;
+        String profession;
+        int level;
+        if (Version.compare("1.0", getPluginVersion())) {
+            profession = list.getString("villagerprofession");
+            level = getVillagerLevel();
+        } else {
+            // 0.x の版は 1.13 以前の名前で持つ（WEAPON_SMITH → weaponsmith）
+            profession = getVillagerCareer();
+            level = getVillagerCareerLevel();
+            if (profession != null) profession = profession.replace("_", "");
+        }
+        if (profession == null || level > 1 || getVillagerExperience() > 0) return null;
+        return EcoEggNames.toKey("villagerprofession", profession).getKey();
     }
 
     public void setVillagerProfession(Villager.Profession profession) {
         list.set("villagerprofession", profession.name());
+        saveCnf();
+    }
+
+    /**
+     * 村人の見た目。項目が無い旧卵は null（孵化した場所の見た目のままにする）
+     */
+    public Villager.Type getVillagerType() {
+        String value = list.getString("villagertype");
+        if (value == null) {
+            return null;
+        }
+        return EcoEggNames.lookup("villagertype", value, Registry.VILLAGER_TYPE);
+    }
+
+    public void setVillagerType(Villager.Type type) {
+        list.set("villagertype", type.getKey().toString());
         saveCnf();
     }
 
@@ -372,6 +462,96 @@ public class LoaderMob extends LoaderYaml {
 
     public void setChild(boolean child) {
         list.set("child", child);
+        saveCnf();
+    }
+
+    /**
+     * 子供かどうかの記録があるか（動物とゾンビ以外は 1.13 まで記録していなかった）
+     */
+    public boolean hasChild() {
+        return list.contains("child");
+    }
+
+    /** 離れても自然に消えない MOB か。記録が無い旧卵は false */
+    public boolean getPersistent() {
+        return list.getBoolean("persistent");
+    }
+
+    public void setPersistent(boolean persistent) {
+        list.set("persistent", persistent);
+        saveCnf();
+    }
+
+    public boolean getDerp() {
+        return list.getBoolean("derp");
+    }
+
+    public void setDerp(boolean derp) {
+        list.set("derp", derp);
+        saveCnf();
+    }
+
+    /** ヤギの種類と角の記録があるか */
+    public boolean hasGoat() {
+        return list.contains("goatscreaming");
+    }
+
+    public boolean getGoatScreaming() {
+        return list.getBoolean("goatscreaming");
+    }
+
+    public boolean getGoatLeftHorn() {
+        return list.getBoolean("goatlefthorn");
+    }
+
+    public boolean getGoatRightHorn() {
+        return list.getBoolean("goatrighthorn");
+    }
+
+    public void setGoat(boolean screaming, boolean leftHorn, boolean rightHorn) {
+        list.set("goatscreaming", screaming);
+        list.set("goatlefthorn", leftHorn);
+        list.set("goatrighthorn", rightHorn);
+        saveCnf();
+    }
+
+    public boolean getSheared() {
+        return list.getBoolean("sheared");
+    }
+
+    public void setSheared(boolean sheared) {
+        list.set("sheared", sheared);
+        saveCnf();
+    }
+
+    /** 銅ゴーレムの錆び具合。記録が無ければ null */
+    public String getGolemWeathering() {
+        return list.getString("golemweathering");
+    }
+
+    public void setGolemWeathering(String weathering) {
+        list.set("golemweathering", weathering);
+        saveCnf();
+    }
+
+    public boolean getGolemWaxed() {
+        return list.getBoolean("golemwaxed");
+    }
+
+    public void setGolemWaxed(boolean waxed) {
+        list.set("golemwaxed", waxed);
+        saveCnf();
+    }
+
+    /**
+     * 金のタンポポ（26.x）で成長を止めたか。項目が無い卵は「止めていない」
+     */
+    public boolean getAgeLock() {
+        return list.getBoolean("agelock");
+    }
+
+    public void setAgeLock(boolean ageLock) {
+        list.set("agelock", ageLock);
         saveCnf();
     }
 
@@ -413,7 +593,7 @@ public class LoaderMob extends LoaderYaml {
     }
 
     public Cat.Type getCatType() {
-        return Cat.Type.valueOf(list.getString("cattype"));
+        return EcoEggNames.lookup("cattype", list.getString("cattype"), Registry.CAT_VARIANT);
     }
 
     public void setCatType(Cat.Type type) {
@@ -437,6 +617,22 @@ public class LoaderMob extends LoaderYaml {
     public void setFoxFirstTrustedPlayer(String name) {
         list.set("foxfirsttrustedplayer", name);
         saveCnf();
+    }
+
+    public UUID getFoxFirstTrustedPlayerUuid() {
+        return getUuid("foxfirsttrustedplayeruuid");
+    }
+
+    public void setFoxFirstTrustedPlayerUuid(UUID uuid) {
+        setUuid("foxfirsttrustedplayeruuid", uuid);
+    }
+
+    public UUID getFoxSecondTrustedPlayerUuid() {
+        return getUuid("foxsecondtrustedplayeruuid");
+    }
+
+    public void setFoxSecondTrustedPlayerUuid(UUID uuid) {
+        setUuid("foxsecondtrustedplayeruuid", uuid);
     }
 
     public String getFoxSecondTrustedPlayer() {
@@ -466,10 +662,104 @@ public class LoaderMob extends LoaderYaml {
     }
 
     public Frog.Variant getFrogVariant() {
-        return Frog.Variant.valueOf(list.getString("frogvariant"));
+        return EcoEggNames.lookup("frogvariant", list.getString("frogvariant"), Registry.FROG_VARIANT);
     }
     public void setFrogVariant(Frog.Variant variant) {
         list.set("frogvariant", variant.name());
+        saveCnf();
+    }
+
+    /**
+     * 狼の種類。項目が無い旧卵は既定値 pale とする
+     */
+    public Wolf.Variant getWolfVariant() {
+        String value = list.getString("wolfvariant");
+        if (value == null) {
+            return Wolf.Variant.PALE;
+        }
+        return EcoEggNames.lookup("wolfvariant", value, Registry.WOLF_VARIANT);
+    }
+    public void setWolfVariant(Wolf.Variant variant) {
+        list.set("wolfvariant", variant.getKey().toString());
+        saveCnf();
+    }
+
+    /**
+     * 牛の種類。項目が無い旧卵は既定値 temperate とする
+     */
+    public Cow.Variant getCowVariant() {
+        String value = list.getString("cowvariant");
+        if (value == null) {
+            return Cow.Variant.TEMPERATE;
+        }
+        return EcoEggNames.lookup("cowvariant", value, Bukkit.getRegistry(Cow.Variant.class));
+    }
+    public void setCowVariant(Cow.Variant variant) {
+        list.set("cowvariant", variant.getKey().toString());
+        saveCnf();
+    }
+
+    /**
+     * 豚の種類。項目が無い旧卵は既定値 temperate とする
+     */
+    public Pig.Variant getPigVariant() {
+        String value = list.getString("pigvariant");
+        if (value == null) {
+            return Pig.Variant.TEMPERATE;
+        }
+        return EcoEggNames.lookup("pigvariant", value, Bukkit.getRegistry(Pig.Variant.class));
+    }
+    public void setPigVariant(Pig.Variant variant) {
+        list.set("pigvariant", variant.getKey().toString());
+        saveCnf();
+    }
+
+    /**
+     * 鶏の種類。項目が無い旧卵は既定値 temperate とする
+     */
+    public Chicken.Variant getChickenVariant() {
+        String value = list.getString("chickenvariant");
+        if (value == null) {
+            return Chicken.Variant.TEMPERATE;
+        }
+        return EcoEggNames.lookup("chickenvariant", value, Bukkit.getRegistry(Chicken.Variant.class));
+    }
+    public void setChickenVariant(Chicken.Variant variant) {
+        list.set("chickenvariant", variant.getKey().toString());
+        saveCnf();
+    }
+
+    /**
+     * ゾンビオウムガイの種類。項目が無い旧卵は既定値 temperate とする
+     */
+    public ZombieNautilus.Variant getZombieNautilusVariant() {
+        String value = list.getString("zombienautilusvariant");
+        if (value == null) {
+            return ZombieNautilus.Variant.TEMPERATE;
+        }
+        return EcoEggNames.lookup("zombienautilusvariant", value, Bukkit.getRegistry(ZombieNautilus.Variant.class));
+    }
+    public void setZombieNautilusVariant(ZombieNautilus.Variant variant) {
+        list.set("zombienautilusvariant", variant.getKey().toString());
+        saveCnf();
+    }
+
+    /**
+     * 鮭の大きさ。項目が無い旧卵は既定値 medium とする
+     */
+    public Salmon.Variant getSalmonVariant() {
+        String value = list.getString("salmonvariant");
+        if (value == null) {
+            return Salmon.Variant.MEDIUM;
+        }
+        try {
+            return Salmon.Variant.valueOf(value);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("salmonvariant に未登録の値です value=" + value, e);
+        }
+    }
+    public void setSalmonVariant(Salmon.Variant variant) {
+        list.set("salmonvariant", variant.name());
         saveCnf();
     }
 
