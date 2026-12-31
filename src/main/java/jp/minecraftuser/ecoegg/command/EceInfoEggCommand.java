@@ -14,6 +14,7 @@ import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
+import java.util.logging.Level;
 
 import jp.minecraftuser.ecoframework.Utl;
 
@@ -66,8 +67,15 @@ public class EceInfoEggCommand extends CommandFrame {
         String most = token[token.length - 2];
         String least = token[token.length - 1];
 
-        // MOBのyaml情報を取得
-        LoaderMob load = new LoaderMob((EcoEgg) plg, new UUID(Long.parseLong(most), Long.parseLong(least)));
+        // MOBのyaml情報を取得（無い・読めない場合は表示を中止する。MOBは出さない）
+        LoaderMob load;
+        try {
+            load = new LoaderMob((EcoEgg) plg, new UUID(Long.parseLong(most), Long.parseLong(least)), false);
+        } catch (Exception e) {
+            plg.getLogger().log(Level.SEVERE, "えこたまごファイルの読み込みに失敗したため情報表示を中止しました item=" + item_name, e);
+            Utl.sendPluginMessage(plg, sender, "えこたまごのデータが読めないため情報を表示できません");
+            return true;
+        }
 
         CreateMob createMob = new CreateMob(player, Material.STONE, player.getLocation(), player.getLocation(), load, plg);
         LivingEntity entity = createMob.create();

@@ -8,7 +8,9 @@ import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.regions.RegionContainer;
 import com.sk89q.worldguard.protection.regions.RegionQuery;
 import jp.minecraftuser.ecoegg.EcoEgg;
+import jp.minecraftuser.ecoegg.EcoEggNames;
 import jp.minecraftuser.ecoegg.EcoEggUtil;
+import jp.minecraftuser.ecoegg.PaperMobs;
 import jp.minecraftuser.ecoegg.config.EcoEggConfig;
 import jp.minecraftuser.ecoegg.config.LoaderMob;
 import jp.minecraftuser.ecoegg.mob.CreateMob;
@@ -37,6 +39,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
+import java.util.logging.Level;
 
 /**
  * 孵化イベントリスナクラス
@@ -130,8 +133,9 @@ public class HatchingListener extends ListenerFrame {
 
         // Ignore 設定のMOBの場合はリジェクトし魔道書のみ消滅
         log.info("EcoEgg interact entyti: " + le.getType().toString());
+        // 旧名(MUSHROOM_COW等)で書かれた設定も新名として比べる
         List<String> list = conf.getArrayList("IgnoreEntity");
-        if (list.indexOf(le.getType().toString()) != -1) {
+        if (list.stream().anyMatch(name -> le.getType().toString().equals(EcoEggNames.currentEntityTypeName(name)))) {
             reject = true;
             rejectMsg = "プラグインで該当のMOBに対するえこたまごの使用が禁止されています";
         }
@@ -186,11 +190,32 @@ public class HatchingListener extends ListenerFrame {
         // MOBたまご生成
         //----------------------------------------------------------------------
         event.setCancelled(true);
+        String refusal = refusalMessage(le);
+        if (refusal != null) {
+            Utl.sendPluginMessage(plg, player, refusal);
+            return;
+        }
+        // 装備を落としたりファイルを書いたりする前に、卵の入る空きを確かめる
+        // getContents() は防具欄とオフハンドも含むので、通常の欄だけを見る firstEmpty() を使う
+        int emptySlot = playerInventory.firstEmpty();
+        if (itemStack.getAmount() != 1 && emptySlot == -1) {
+            Utl.sendPluginMessage(plg, player, ChatColor.AQUA + "インベントリに空きが無いので使用できません");
+            return;
+        }
+
         ItemStack egg;
 
         egg = new ItemStack(Material.matchMaterial("minecraft:" + entity.getType().getName() + "_spawn_egg"));//雑い
 
-        LoaderMob save = new LoaderMob((EcoEgg) plg, le.getUniqueId());
+        LoaderMob save;
+        try {
+            // 新規の卵は作成できるが、既存のファイルが読めないときは中止する（MOB も本も減らさない）
+            save = new LoaderMob((EcoEgg) plg, le.getUniqueId(), true);
+        } catch (Exception e) {
+            log.log(Level.SEVERE, "えこたまごファイルの読み込みに失敗したため卵化を中止しました uuid=" + le.getUniqueId(), e);
+            Utl.sendPluginMessage(plg, player, "既存のえこたまごのデータが読めないため卵化を中止しました｡MOBと魔道書は減っていません｡");
+            return;
+        }
         SaveMob saveMob = new SaveMob(le, player, loc, save, plg);
         saveMob.save();
         if (saveMob.isCancel()) {
@@ -202,40 +227,48 @@ public class HatchingListener extends ListenerFrame {
         itemMeta.setDisplayName("[EcoEgg]," + le.getUniqueId().getMostSignificantBits() + "," + le.getUniqueId().getLeastSignificantBits());
         egg.setItemMeta(itemMeta);
 
-        if (itemStack.getAmount() == 1) {
-            playerInventory.setItemInMainHand(egg);
-        } else {
-            // アイテムスロットに空きがなければ
-            int ii = 0;
-            for (ItemStack i : playerInventory.getContents()) {
-                if (i == null) {
-                    break;
-                }
-                ii++;
-            }
-            if (ii == playerInventory.getSize()) {
-                Utl.sendPluginMessage(plg, player, ChatColor.AQUA + "インベントリに空きが無いので使用できません");
-
-                return;
-            } else {
-                itemStack.setAmount(itemStack.getAmount() - 1);
-                player.getInventory().setItemInMainHand(itemStack);
-                playerInventory.setItem(ii, egg);
-                player.getInventory().getItem(ii).setAmount(1);
-            }
-        }
         Date date = new Date();
         SimpleDateFormat sdf1 = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
 
         save.saveGen(player.getName(), entity.getType().name(), sdf1.format(date), plg.getDescription().getVersion());
         save.setDate(date.getTime());
+        // 保存できていない卵を渡してMOBを消すと中身が失われるので中止する
+        if (save.isLastSaveFailed()) {
+            Utl.sendPluginMessage(plg, player, "えこたまごのデータを保存できないため卵化を中止しました｡");
+            return;
+        }
 
+        if (itemStack.getAmount() == 1) {
+            playerInventory.setItemInMainHand(egg);
+        } else {
+            itemStack.setAmount(itemStack.getAmount() - 1);
+            player.getInventory().setItemInMainHand(itemStack);
+            playerInventory.setItem(emptySlot, egg);
+            player.getInventory().getItem(emptySlot).setAmount(1);
+        }
+
+        saveMob.dropItems();
         le.remove();
         player.getWorld().strikeLightningEffect(loc);
 
         Utl.sendPluginMessage(plg, player, ChatColor.AQUA + "MOBをたまごに変換しました");
         log.info("ChangeMobEgg[" + player.getName() + "]" + player.getLocation().toString() + ",MOB:" + (byte) entity.getType().getTypeId());
 
+    }
+
+    /**
+     * 卵にすると元に戻せない状態のMOBなら、断る理由を返す。魔道書は減らさない
+     * @return 卵にしてよければ null
+     */
+    private static String refusalMessage(LivingEntity entity) {
+        if (entity instanceof SulfurCube) {
+            Integer fuseTicks = PaperMobs.getFuseTicks((SulfurCube) entity);
+            if (fuseTicks != null && fuseTicks >= 0) return "点火しているスルファーキューブはたまごにできません";
+        }
+        if (entity instanceof Creaking && ((Creaking) entity).getHome() != null) {
+            return "クリーキングの心臓につながっているクリーキングはたまごにできません";
+        }
+        return null;
     }
 
     /**
@@ -300,8 +333,15 @@ public class HatchingListener extends ListenerFrame {
         String most = token[token.length - 2];
         String least = token[token.length - 1];
 
-        // MOBのyaml情報を取得
-        LoaderMob load = new LoaderMob((EcoEgg) plg, new UUID(Long.parseLong(most), Long.parseLong(least)));
+        // MOBのyaml情報を取得（無い・読めない場合は孵化を中止する。卵は減らさない）
+        LoaderMob load;
+        try {
+            load = new LoaderMob((EcoEgg) plg, new UUID(Long.parseLong(most), Long.parseLong(least)), false);
+        } catch (Exception e) {
+            log.log(Level.SEVERE, "えこたまごファイルの読み込みに失敗したため孵化を中止しました item=" + item_name, e);
+            Utl.sendPluginMessage(plg, event.getPlayer(), "えこたまごのデータが読めないため孵化できませんでした｡たまごは減っていません｡");
+            return;
+        }
 
         // 使用済みなら不正アイテム、ただしOPは問題なし
         if (load.getUsed()) {
@@ -347,6 +387,12 @@ public class HatchingListener extends ListenerFrame {
         SimpleDateFormat sdf1 = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
         load.saveUse(player.getName(), livingEntity.getType().name(), sdf1.format(date));
         load.setUsed(true);
+        // 使用済みを記録できないと同じ卵を何度も使えるので、出したMOBを消して中止する
+        if (load.isLastSaveFailed()) {
+            Utl.sendPluginMessage(plg, event.getPlayer(), "えこたまごのデータを保存できないため孵化を中止しました｡たまごは減っていません｡");
+            livingEntity.remove();
+            return;
+        }
 
         if (player.getGameMode() != GameMode.CREATIVE) {
             if (event.getHand() == EquipmentSlot.HAND) {

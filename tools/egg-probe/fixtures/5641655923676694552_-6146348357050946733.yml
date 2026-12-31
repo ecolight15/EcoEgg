@@ -1,0 +1,171 @@
+used: false
+mobid: 120
+maxhealth: 20.0
+health: 20.0
+villagersimpletradelist:
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 20
+  input_item_1:
+    v: 3700
+    type: BOOK
+  output_item:
+    v: 3700
+    type: ENCHANTED_BOOK
+    meta:
+      ==: ItemMeta
+      meta-type: ENCHANTED
+      stored-enchants:
+        MENDING: 1
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 30
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: DIAMOND_SWORD
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      display-name: '{"text":"","extra":[{"text":"名剣","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"aqua","bold":false}]}'
+      lore:
+      - '{"text":"","extra":[{"text":"説明1","obfuscated":false,"italic":false,"underlined":false,"strikethrough":false,"color":"gray","bold":false}]}'
+      - '{"text":"","extra":["line2"]}'
+      enchants:
+        LOOT_BONUS_MOBS: 2
+        DAMAGE_ALL: 3
+      Damage: 7
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 7
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: LEATHER_CHESTPLATE
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 51
+        BLUE: 153
+        GREEN: 102
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 2
+  input_item_1:
+    v: 3700
+    type: ARROW
+    amount: 5
+  output_item:
+    v: 3700
+    type: TIPPED_ARROW
+    amount: 5
+    meta:
+      ==: ItemMeta
+      meta-type: POTION
+      custom-effects:
+      - ==: PotionEffect
+        effect: minecraft:poison
+        duration: 200
+        amplifier: 1
+        ambient: true
+        has-particles: true
+        has-icon: true
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 3
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: WHITE_BANNER
+    meta:
+      ==: ItemMeta
+      meta-type: BANNER
+      patterns:
+      - ==: Pattern
+        color: RED
+        pattern: cr
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: SUSPICIOUS_STEW
+    meta:
+      ==: ItemMeta
+      meta-type: SUSPICIOUS_STEW
+      effects:
+      - ==: PotionEffect
+        effect: minecraft:night_vision
+        duration: 100
+        amplifier: 0
+        ambient: true
+        has-particles: true
+        has-icon: true
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+- input_item_0:
+    v: 3700
+    type: EMERALD
+    amount: 13
+  input_item_1:
+    v: 3700
+    type: COMPASS
+  output_item:
+    v: 3700
+    type: FILLED_MAP
+    meta:
+      ==: ItemMeta
+      meta-type: MAP
+      map-id: 3
+  uses: 2
+  max_uses: 12
+  price_multiplier: 0.05
+  villager_experience: 5
+villagerprofession: LIBRARIAN
+villagerexperience: 250
+villagerlevel: 5
+potioneffectlist: []
+gen_user: Tester
+gen_type: VILLAGER
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

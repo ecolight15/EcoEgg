@@ -1,0 +1,30 @@
+used: false
+mobid: 54
+maxhealth: 20.0
+health: 20.0
+child: false
+entityequipment:
+- helmet:
+    v: 3700
+    type: AIR
+  chestPlate:
+    v: 3700
+    type: AIR
+  leggings:
+    v: 3700
+    type: AIR
+  boots:
+    v: 3700
+    type: AIR
+  mainHand:
+    v: 3700
+    type: AIR
+  offHand:
+    v: 3700
+    type: AIR
+potioneffectlist: []
+gen_user: Tester
+gen_type: ZOMBIE
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

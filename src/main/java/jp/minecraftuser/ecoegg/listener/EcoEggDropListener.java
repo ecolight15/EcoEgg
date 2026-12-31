@@ -58,8 +58,8 @@ public class EcoEggDropListener extends ListenerFrame  {
         if (player != null) {
             ItemStack itemStack = player.getInventory().getItemInMainHand();
             if (itemStack != null) {
-                if (itemStack.getEnchantments().containsKey(Enchantment.LOOT_BONUS_MOBS)) {
-                    dropAmount *= dropParam.getLootBonus(itemStack.getEnchantments().get(Enchantment.LOOT_BONUS_MOBS));
+                if (itemStack.getEnchantments().containsKey(Enchantment.LOOTING)) {
+                    dropAmount *= dropParam.getLootBonus(itemStack.getEnchantments().get(Enchantment.LOOTING));
                 }
             }
         }

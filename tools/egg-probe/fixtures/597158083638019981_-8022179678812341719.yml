@@ -1,0 +1,14 @@
+used: false
+mobid: 91
+maxhealth: 8.0
+health: 8.0
+sheepcolor: PURPLE
+child: true
+age: -24000
+bleed: false
+potioneffectlist: []
+gen_user: Tester
+gen_type: SHEEP
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

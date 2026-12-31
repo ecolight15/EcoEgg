@@ -1,0 +1,373 @@
+HATCH V_leather_dyed_v2230 ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=leatherworker, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1000,-60,0, speed=0.50000, trade0=emerald*3+=>leather_leggings*1{c=12025294} 0/12 p0.2 x1}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=leatherworker, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1000,-60,0, speed=0.50000, trade0=emerald*3+=>leather_leggings*1{c=12025294} 0/12 p0.2 x1}
+HATCH S_old_zombie_hp2048 ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=ボス, getMaxHealth=2048.0000, getRemoveWhenFarAway=false, getType=zombie, health=2048.00, isAdult=true, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=ボス, getMaxHealth=2048.0000, getRemoveWhenFarAway=false, getType=zombie, health=2048.00, isAdult=true, isBaby=false, speed=0.23000}
+HATCH T_ELDER_GUARDIAN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=80.0000, getRemoveWhenFarAway=false, getType=elder_guardian, health=80.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=80.0000, getRemoveWhenFarAway=false, getType=elder_guardian, health=80.00, speed=0.30000}
+HATCH T_WITHER_SKELETON ok
+  was {effects=[], equip=-|-|-|-|stone_sword*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wither_skeleton, health=20.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|stone_sword*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wither_skeleton, health=20.00, speed=0.25000}
+HATCH T_STRAY ok
+  was {effects=[], equip=-|-|-|-|bow*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=stray, health=20.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|bow*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=stray, health=20.00, speed=0.25000}
+HATCH T_HUSK ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=husk, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=husk, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+HATCH T_ZOMBIE_VILLAGER ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombie_villager, getVillagerType=plains, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombie_villager, getVillagerType=plains, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+HATCH T_SKELETON_HORSE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.6758, getMaxDomestication=100, getMaxHealth=15.0000, getRemoveWhenFarAway=true, getType=skeleton_horse, getVariant=skeleton_horse, health=15.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.6758, getMaxDomestication=100, getMaxHealth=15.0000, getRemoveWhenFarAway=true, getType=skeleton_horse, getVariant=skeleton_horse, health=15.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+HATCH T_ZOMBIE_HORSE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.6523, getMaxDomestication=100, getMaxHealth=15.0000, getRemoveWhenFarAway=true, getType=zombie_horse, getVariant=undead_horse, health=15.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.6523, getMaxDomestication=100, getMaxHealth=15.0000, getRemoveWhenFarAway=true, getType=zombie_horse, getVariant=undead_horse, health=15.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+HATCH T_DONKEY ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=100, getMaxHealth=25.0000, getRemoveWhenFarAway=true, getType=donkey, getVariant=donkey, health=25.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=100, getMaxHealth=25.0000, getRemoveWhenFarAway=true, getType=donkey, getVariant=donkey, health=25.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+HATCH T_MULE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=100, getMaxHealth=23.0000, getRemoveWhenFarAway=true, getType=mule, getVariant=mule, health=23.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=100, getMaxHealth=23.0000, getRemoveWhenFarAway=true, getType=mule, getVariant=mule, health=23.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+HATCH T_EVOKER ok
+  was {effects=[], equip=white_banner*1{n=§6Ominous Banner}{b=CYAN}{b=LIGHT_GRAY}{b=GRAY}{b=LIGHT_GRAY}{b=BLACK}{b=LIGHT_GRAY}{b=LIGHT_GRAY}{b=BLACK}|-|-|-|-|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=evoker, health=24.00, speed=0.50000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=evoker, health=24.00, speed=0.50000}
+HATCH T_VEX ok
+  was {effects=[], equip=-|-|-|-|iron_sword*1|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=vex, health=14.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|iron_sword*1|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=vex, health=14.00, speed=0.70000}
+HATCH T_VINDICATOR ok
+  was {effects=[], equip=-|-|-|-|iron_axe*1|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=vindicator, health=24.00, speed=0.35000}
+  now {effects=[], equip=white_banner*1{n=§6Ominous Banner}{b=CYAN}{b=LIGHT_GRAY}{b=GRAY}{b=LIGHT_GRAY}{b=BLACK}{b=LIGHT_GRAY}{b=LIGHT_GRAY}{b=BLACK}|-|-|-|iron_axe*1|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=vindicator, health=24.00, speed=0.35000}
+HATCH T_CREEPER ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=creeper, health=20.00, isPowered=false, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=creeper, health=20.00, isPowered=false, speed=0.25000}
+HATCH T_SKELETON ok
+  was {effects=[], equip=-|-|-|-|bow*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=skeleton, health=20.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|bow*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=skeleton, health=20.00, speed=0.25000}
+HATCH T_SPIDER ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getType=spider, health=16.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getType=spider, health=16.00, speed=0.30000}
+HATCH T_ZOMBIE ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombie, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombie, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+HATCH T_SLIME ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getSize=4, getType=slime, health=16.00, speed=0.60000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getSize=1, getType=slime, health=16.00, speed=0.30000}
+HATCH T_GHAST ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=ghast, health=10.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=ghast, health=10.00, speed=0.70000}
+HATCH T_ZOMBIFIED_PIGLIN ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|golden_sword*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombified_piglin, health=20.00, isAdult=true, isAngry=false, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|golden_sword*1|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombified_piglin, health=20.00, isAdult=true, isAngry=false, isBaby=false, speed=0.23000}
+HATCH T_ENDERMAN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=enderman, health=40.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=enderman, health=40.00, speed=0.30000}
+HATCH T_CAVE_SPIDER ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=12.0000, getRemoveWhenFarAway=true, getType=cave_spider, health=12.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=12.0000, getRemoveWhenFarAway=true, getType=cave_spider, health=12.00, speed=0.30000}
+HATCH T_SILVERFISH ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=silverfish, health=8.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=silverfish, health=8.00, speed=0.25000}
+HATCH T_BLAZE ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=blaze, health=20.00, speed=0.23000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=blaze, health=20.00, speed=0.23000}
+HATCH T_MAGMA_CUBE ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=1.0000, getRemoveWhenFarAway=true, getSize=1, getType=magma_cube, health=1.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=1.0000, getRemoveWhenFarAway=true, getSize=2, getType=magma_cube, health=1.00, speed=0.40000}
+HATCH T_ENDER_DRAGON ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=200.0000, getRemoveWhenFarAway=true, getType=ender_dragon, health=200.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=200.0000, getRemoveWhenFarAway=true, getType=ender_dragon, health=200.00, speed=0.70000}
+HATCH T_WITHER ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=300.0000, getRemoveWhenFarAway=true, getType=wither, health=300.00, speed=0.60000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=300.0000, getRemoveWhenFarAway=true, getType=wither, health=300.00, speed=0.60000}
+HATCH T_BAT ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=bat, health=6.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=bat, health=6.00, speed=0.70000}
+HATCH T_WITCH ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=26.0000, getRemoveWhenFarAway=true, getType=witch, health=26.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=26.0000, getRemoveWhenFarAway=true, getType=witch, health=26.00, speed=0.25000}
+HATCH T_ENDERMITE ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=endermite, health=8.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=endermite, health=8.00, speed=0.25000}
+HATCH T_GUARDIAN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=guardian, health=30.00, speed=0.50000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=guardian, health=30.00, speed=0.50000}
+HATCH T_SHULKER ok
+  was {effects=[], equip=-|-|-|-|-|-, getColor=null, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=shulker, health=30.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getColor=null, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=shulker, health=30.00, speed=0.70000}
+HATCH T_PIG ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=pig, health=10.00, isAdult=true, speed=0.25000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=pig, health=10.00, isAdult=true, speed=0.25000}
+HATCH T_SHEEP ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=white, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=sheep, health=8.00, isAdult=true, isSheared=false, speed=0.23000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=white, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=sheep, health=8.00, isAdult=true, isSheared=false, speed=0.23000}
+HATCH T_COW ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cow, health=10.00, isAdult=true, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cow, health=10.00, isAdult=true, speed=0.20000}
+HATCH T_CHICKEN ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=4.0000, getRemoveWhenFarAway=true, getType=chicken, health=4.00, isAdult=true, speed=0.25000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=4.0000, getRemoveWhenFarAway=true, getType=chicken, health=4.00, isAdult=true, speed=0.25000}
+HATCH T_SQUID ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=squid, health=10.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=squid, health=10.00, speed=0.70000}
+HATCH T_WOLF ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCollarColor=red, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=wolf, health=8.00, isAdult=true, isAngry=false, isTamed=false, owner=null, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCollarColor=red, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=wolf, health=8.00, isAdult=true, isAngry=false, isTamed=false, owner=null, speed=0.30000}
+HATCH T_MUSHROOM_COW ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=red, health=10.00, isAdult=true, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=red, health=10.00, isAdult=true, speed=0.20000}
+HATCH T_SNOWMAN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=4.0000, getRemoveWhenFarAway=true, getType=snow_golem, health=4.00, speed=0.20000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=4.0000, getRemoveWhenFarAway=true, getType=snow_golem, health=4.00, speed=0.20000}
+HATCH T_OCELOT ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=wild_ocelot, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=ocelot, health=10.00, isAdult=true, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=wild_ocelot, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=ocelot, health=10.00, isAdult=true, speed=0.30000}
+HATCH T_IRON_GOLEM ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=100.0000, getRemoveWhenFarAway=true, getType=iron_golem, health=100.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=100.0000, getRemoveWhenFarAway=true, getType=iron_golem, health=100.00, speed=0.25000}
+HATCH T_HORSE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=dark_brown, getCustomName=null, getDomestication=0, getJumpStrength=0.6071, getMaxDomestication=100, getMaxHealth=23.0000, getRemoveWhenFarAway=true, getStyle=white_dots, getType=horse, getVariant=horse, health=23.00, isAdult=true, isTamed=false, owner=null, speed=0.24499}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=dark_brown, getCustomName=null, getDomestication=0, getJumpStrength=0.6071, getMaxDomestication=100, getMaxHealth=23.0000, getRemoveWhenFarAway=true, getStyle=white_dots, getType=horse, getVariant=horse, health=23.00, isAdult=true, isTamed=false, owner=null, speed=0.24499}
+HATCH T_RABBIT ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRabbitType=salt_and_pepper, getRemoveWhenFarAway=true, getType=rabbit, health=3.00, isAdult=true, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRabbitType=salt_and_pepper, getRemoveWhenFarAway=true, getType=rabbit, health=3.00, isAdult=true, speed=0.30000}
+HATCH T_POLAR_BEAR ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=polar_bear, health=30.00, isAdult=true, speed=0.25000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=polar_bear, health=30.00, isAdult=true, speed=0.25000}
+HATCH T_LLAMA ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=brown, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=26.0000, getRemoveWhenFarAway=true, getStrength=2, getType=llama, getVariant=llama, health=26.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=brown, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=26.0000, getRemoveWhenFarAway=true, getStrength=2, getType=llama, getVariant=llama, health=26.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+HATCH T_PARROT ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=parrot, getVariant=blue, health=6.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=parrot, getVariant=blue, health=6.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+HATCH T_VILLAGER ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,0,-61,0, speed=0.50000}
+  msg [[EcoEgg] VillagerExperience: 0->0]
+HATCH T_TURTLE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=turtle, health=30.00, isAdult=true, speed=0.25000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=30.0000, getRemoveWhenFarAway=true, getType=turtle, health=30.00, isAdult=true, speed=0.25000}
+HATCH T_PHANTOM ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getSize=0, getType=phantom, health=20.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getSize=0, getType=phantom, health=20.00, speed=0.70000}
+HATCH T_COD ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=cod, health=3.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=cod, health=3.00, speed=0.70000}
+HATCH T_SALMON ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=salmon, health=3.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=salmon, health=3.00, speed=0.70000}
+HATCH T_PUFFERFISH ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=pufferfish, health=3.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRemoveWhenFarAway=true, getType=pufferfish, health=3.00, speed=0.70000}
+HATCH T_TROPICAL_FISH ok
+  was {effects=[], equip=-|-|-|-|-|-, getBodyColor=white, getCustomName=null, getMaxHealth=3.0000, getPattern=flopper, getPatternColor=yellow, getRemoveWhenFarAway=true, getType=tropical_fish, health=3.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getBodyColor=white, getCustomName=null, getMaxHealth=3.0000, getPattern=flopper, getPatternColor=yellow, getRemoveWhenFarAway=true, getType=tropical_fish, health=3.00, speed=0.70000}
+HATCH T_DROWNED ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=drowned, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=drowned, health=20.00, isAdult=true, isBaby=false, speed=0.23000}
+HATCH T_DOLPHIN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=dolphin, health=10.00, speed=1.20000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=dolphin, health=10.00, speed=1.20000}
+HATCH T_CAT ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=jellie, getCollarColor=red, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=false, owner=null, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=jellie, getCollarColor=red, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=false, owner=null, speed=0.30000}
+HATCH T_PANDA ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getHiddenGene=brown, getMainGene=brown, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=panda, health=20.00, isAdult=true, speed=0.15000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getHiddenGene=brown, getMainGene=brown, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=panda, health=20.00, isAdult=true, speed=0.15000}
+HATCH T_PILLAGER ok
+  was {effects=[], equip=-|-|-|-|crossbow*1|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=pillager, health=24.00, speed=0.35000}
+  now {effects=[], equip=-|-|-|-|crossbow*1|-, getCustomName=null, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getType=pillager, health=24.00, speed=0.35000}
+HATCH T_RAVAGER ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=100.0000, getRemoveWhenFarAway=true, getType=ravager, health=100.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=100.0000, getRemoveWhenFarAway=true, getType=ravager, health=100.00, speed=0.30000}
+HATCH T_TRADER_LLAMA ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=brown, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getStrength=3, getType=trader_llama, getVariant=llama, health=24.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=brown, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=24.0000, getRemoveWhenFarAway=true, getStrength=3, getType=trader_llama, getVariant=llama, health=24.00, isAdult=true, isTamed=false, owner=null, speed=0.17500}
+HATCH T_WANDERING_TRADER ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wandering_trader, health=20.00, isAdult=true, speed=0.70000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wandering_trader, health=20.00, isAdult=true, speed=0.70000}
+HATCH T_FOX ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getFoxType=red, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=fox, health=10.00, isAdult=true, speed=0.30000, trust=null}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getFoxType=red, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=fox, health=10.00, isAdult=true, speed=0.30000, trust=null}
+HATCH T_BEE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=bee, health=10.00, isAdult=true, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=bee, health=10.00, isAdult=true, speed=0.30000}
+HATCH T_HOGLIN ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=hoglin, health=40.00, isAdult=true, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=hoglin, health=40.00, isAdult=true, speed=0.30000}
+HATCH T_PIGLIN ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getType=piglin, health=16.00, isAdult=false, isBaby=true, speed=0.35000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|golden_sword*1|-, getCustomName=null, getMaxHealth=16.0000, getRemoveWhenFarAway=true, getType=piglin, health=16.00, isAdult=true, isBaby=false, speed=0.35000}
+HATCH T_STRIDER ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=strider, health=20.00, isAdult=true, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=strider, health=20.00, isAdult=true, speed=0.17500}
+HATCH T_ZOGLIN ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=zoglin, health=40.00, isAdult=true, isBaby=false, speed=0.30000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=40.0000, getRemoveWhenFarAway=true, getType=zoglin, health=40.00, isAdult=true, isBaby=false, speed=0.30000}
+HATCH T_PIGLIN_BRUTE ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|golden_axe*1|-, getCustomName=null, getMaxHealth=50.0000, getRemoveWhenFarAway=true, getType=piglin_brute, health=50.00, isAdult=true, isBaby=false, speed=0.35000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|golden_axe*1|-, getCustomName=null, getMaxHealth=50.0000, getRemoveWhenFarAway=true, getType=piglin_brute, health=50.00, isAdult=true, isBaby=false, speed=0.35000}
+HATCH T_AXOLOTL ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=cyan, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=cyan, health=14.00, isAdult=true, speed=1.00000}
+HATCH T_GLOW_SQUID ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=glow_squid, health=10.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=glow_squid, health=10.00, speed=0.70000}
+HATCH T_GOAT ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=goat, health=10.00, isAdult=true, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=goat, health=10.00, isAdult=true, speed=0.20000}
+HATCH T_ALLAY ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=allay, health=20.00, speed=0.10000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=allay, health=20.00, speed=0.10000}
+HATCH T_FROG ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=temperate, health=10.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=temperate, health=10.00, isAdult=true, speed=1.00000}
+HATCH T_TADPOLE ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=tadpole, health=6.00, speed=1.00000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=tadpole, health=6.00, speed=1.00000}
+HATCH T_WARDEN ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=500.0000, getRemoveWhenFarAway=true, getType=warden, health=500.00, speed=0.30000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=500.0000, getRemoveWhenFarAway=true, getType=warden, health=500.00, speed=0.30000}
+HATCH T_CAMEL ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.4200, getMaxDomestication=100, getMaxHealth=32.0000, getRemoveWhenFarAway=true, getType=camel, getVariant=camel, health=32.00, isAdult=true, isTamed=true, owner=null, speed=0.09000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getDomestication=0, getJumpStrength=0.4200, getMaxDomestication=100, getMaxHealth=32.0000, getRemoveWhenFarAway=true, getType=camel, getVariant=camel, health=32.00, isAdult=true, isTamed=true, owner=null, speed=0.09000}
+HATCH T_SNIFFER ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=sniffer, health=14.00, isAdult=true, speed=0.10000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=sniffer, health=14.00, isAdult=true, speed=0.10000}
+HATCH S_zombie_equip ok
+  was {canBreed=false, effects=[strengthx1long], equip=iron_helmet*1[protection2]|-|-|-|iron_sword*1[unbreaking3]|-, getCustomName=ぞんび, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=zombie, health=20.00, isAdult=false, isBaby=true, speed=0.23000}
+  now {canBreed=false, effects=[strengthx1long], equip=iron_helmet*1[protection2]|-|-|-|iron_sword*1[unbreaking3]|-, getCustomName=ぞんび, getMaxHealth=20.0000, getRemoveWhenFarAway=false, getType=zombie, health=20.00, isAdult=false, isBaby=true, speed=0.23000}
+HATCH S_skeleton_bow ok
+  was {effects=[], equip=-|-|-|-|bow*1[power4]|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=skeleton, health=20.00, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|bow*1[power4]|-, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=skeleton, health=20.00, speed=0.25000}
+HATCH S_cat_tabby ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=tabby, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=tabby, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_black ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=black, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=black, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_red ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=red, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=red, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_siamese ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=siamese, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=siamese, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_british_shorthair ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=british_shorthair, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=british_shorthair, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_calico ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=calico, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=calico, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_persian ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=persian, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=persian, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_ragdoll ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=ragdoll, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=ragdoll, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_white ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=white, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=white, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_jellie ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=jellie, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=jellie, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_cat_all_black ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=all_black, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCatType=all_black, getCollarColor=lime, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=cat, health=10.00, isAdult=true, isTamed=true, owner=null, speed=0.30000}
+HATCH S_frog_temperate ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=temperate, health=10.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=temperate, health=10.00, isAdult=true, speed=1.00000}
+HATCH S_frog_warm ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=warm, health=10.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=warm, health=10.00, isAdult=true, speed=1.00000}
+HATCH S_frog_cold ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=cold, health=10.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=frog, getVariant=cold, health=10.00, isAdult=true, speed=1.00000}
+HATCH S_mooshroom_RED ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=red, health=10.00, isAdult=true, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=red, health=10.00, isAdult=true, speed=0.20000}
+HATCH S_mooshroom_BROWN ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=brown, health=10.00, isAdult=true, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=mooshroom, getVariant=brown, health=10.00, isAdult=true, speed=0.20000}
+HATCH S_axolotl_LUCY ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=lucy, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=lucy, health=14.00, isAdult=true, speed=1.00000}
+HATCH S_axolotl_WILD ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=wild, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=wild, health=14.00, isAdult=true, speed=1.00000}
+HATCH S_axolotl_GOLD ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=gold, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=gold, health=14.00, isAdult=true, speed=1.00000}
+HATCH S_axolotl_CYAN ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=cyan, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=cyan, health=14.00, isAdult=true, speed=1.00000}
+HATCH S_axolotl_BLUE ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=blue, health=14.00, isAdult=true, speed=1.00000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=14.0000, getRemoveWhenFarAway=true, getType=axolotl, getVariant=blue, health=14.00, isAdult=true, speed=1.00000}
+HATCH S_horse ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=dark_brown, getCustomName=null, getDomestication=0, getJumpStrength=0.9300, getMaxDomestication=100, getMaxHealth=29.0000, getRemoveWhenFarAway=true, getStyle=white_dots, getType=horse, getVariant=horse, health=27.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.31000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=dark_brown, getCustomName=null, getDomestication=0, getJumpStrength=0.9300, getMaxDomestication=100, getMaxHealth=29.0000, getRemoveWhenFarAway=true, getStyle=white_dots, getType=horse, getVariant=horse, health=27.00, isAdult=true, isTamed=true, owner=null, speed=0.31000}
+HATCH S_llama ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=gray, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getStrength=5, getType=llama, getVariant=llama, health=20.00, isAdult=true, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.17500}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getColor=gray, getCustomName=null, getDomestication=0, getJumpStrength=0.5000, getMaxDomestication=30, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getStrength=5, getType=llama, getVariant=llama, health=20.00, isAdult=true, isTamed=true, owner=null, speed=0.17500}
+HATCH S_wolf ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCollarColor=cyan, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wolf, health=20.00, isAdult=true, isAngry=false, isTamed=true, owner=null/f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCollarColor=cyan, getCustomName=null, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=wolf, health=20.00, isAdult=true, isAngry=false, isTamed=true, owner=null, speed=0.30000}
+HATCH S_parrot ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=parrot, getVariant=gray, health=6.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=6.0000, getRemoveWhenFarAway=true, getType=parrot, getVariant=gray, health=6.00, isAdult=true, isTamed=false, owner=null, speed=0.20000}
+HATCH S_tropical ok
+  was {effects=[], equip=-|-|-|-|-|-, getBodyColor=pink, getCustomName=null, getMaxHealth=3.0000, getPattern=clayfish, getPatternColor=blue, getRemoveWhenFarAway=true, getType=tropical_fish, health=3.00, speed=0.70000}
+  now {effects=[], equip=-|-|-|-|-|-, getBodyColor=pink, getCustomName=null, getMaxHealth=3.0000, getPattern=clayfish, getPatternColor=blue, getRemoveWhenFarAway=true, getType=tropical_fish, health=3.00, speed=0.70000}
+HATCH S_panda ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getHiddenGene=brown, getMainGene=brown, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=panda, health=20.00, isAdult=true, speed=0.15000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getHiddenGene=brown, getMainGene=brown, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=panda, health=20.00, isAdult=true, speed=0.15000}
+HATCH S_fox ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|feather*1|-, getCustomName=null, getFoxType=snow, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=fox, health=10.00, isAdult=true, speed=0.30000, trust=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getFoxType=snow, getMaxHealth=10.0000, getRemoveWhenFarAway=true, getType=fox, health=10.00, isAdult=true, speed=0.30000, trust=null}
+HATCH S_sheep_baby ok
+  was {canBreed=false, effects=[], equip=-|-|-|-|-|-, getColor=purple, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=sheep, health=8.00, isAdult=false, isSheared=false, speed=0.23000}
+  now {canBreed=false, effects=[], equip=-|-|-|-|-|-, getColor=purple, getCustomName=null, getMaxHealth=8.0000, getRemoveWhenFarAway=true, getType=sheep, health=8.00, isAdult=false, isSheared=false, speed=0.23000}
+HATCH S_rabbit ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRabbitType=gold, getRemoveWhenFarAway=true, getType=rabbit, health=3.00, isAdult=true, speed=0.30000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=3.0000, getRabbitType=gold, getRemoveWhenFarAway=true, getType=rabbit, health=3.00, isAdult=true, speed=0.30000}
+HATCH S_creeper ok
+  was {effects=[], equip=-|-|-|-|-|-, getCustomName=くり, getMaxHealth=20.0000, getRemoveWhenFarAway=true, getType=creeper, health=20.00, isPowered=true, speed=0.25000}
+  now {effects=[], equip=-|-|-|-|-|-, getCustomName=くり, getMaxHealth=20.0000, getRemoveWhenFarAway=false, getType=creeper, health=20.00, isPowered=true, speed=0.25000}
+HATCH V_librarian_l1_x0 ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=paper*24+=>emerald*1 0/16 p0.05 x2, trade1=emerald*14+book*1+=>enchanted_book*1[Ssweeping1] 0/12 p0.2 x1}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1000,-60,0, speed=0.50000, trade0=paper*24+=>emerald*1 0/16 p0.05 x2, trade1=emerald*14+book*1+=>enchanted_book*1[Ssweeping1] 0/12 p0.2 x1}
+  msg [[EcoEgg] VillagerExperience: 0->0]
+HATCH V_librarian_l5 ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=250, getVillagerLevel=5, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5, trade3=emerald*2+arrow*5+=>tipped_arrow*5{p=empty,1} 2/12 p0.05 x5, trade4=emerald*3+=>white_banner*1{b=RED} 2/12 p0.05 x5, trade5=emerald*1+=>suspicious_stew*1{stew=1} 2/12 p0.05 x5, trade6=emerald*13+compass*1+=>filled_map*1{map=3} 2/12 p0.05 x5}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=250, getVillagerLevel=5, getVillagerType=plains, health=20.00, isAdult=true, job=world,1096,-60,0, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5, trade3=emerald*2+arrow*5+=>tipped_arrow*5{p=empty,1} 2/12 p0.05 x5, trade4=emerald*3+=>white_banner*1{b=RED} 2/12 p0.05 x5, trade5=emerald*1+=>suspicious_stew*1{stew=1} 2/12 p0.05 x5, trade6=emerald*13+compass*1+=>filled_map*1{map=3} 2/12 p0.05 x5}
+HATCH V_cleric_l3 ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=cleric, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=80, getVillagerLevel=3, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=rabbit_foot*2+=>emerald*1 0/12 p0.05 x20, trade1=emerald*4+=>glowstone*1 0/12 p0.05 x10}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=cleric, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=80, getVillagerLevel=3, getVillagerType=plains, health=20.00, isAdult=true, job=world,1192,-60,0, speed=0.50000, trade0=rabbit_foot*2+=>emerald*1 0/12 p0.05 x20, trade1=emerald*4+=>glowstone*1 0/12 p0.05 x10}
+HATCH V_weaponsmith_l2 ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=weaponsmith, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=12, getVillagerLevel=2, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=weaponsmith, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=12, getVillagerLevel=2, getVillagerType=plains, health=20.00, isAdult=true, job=world,1288,-60,0, speed=0.50000, trade0=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5}
+HATCH V_none ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1384,-60,0, speed=0.50000}
+  msg [[EcoEgg] VillagerExperience: 0->0]
+HATCH V_nitwit ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=nitwit, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=nitwit, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1480,-60,0, speed=0.50000}
+  msg [[EcoEgg] VillagerExperience: 0->0]
+HATCH V_farmer_l1_nosite ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=farmer, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=potato*26+=>emerald*1 0/16 p0.05 x2, trade1=beetroot*15+=>emerald*1 0/16 p0.05 x2}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=farmer, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1576,-60,0, speed=0.50000, trade0=potato*26+=>emerald*1 0/16 p0.05 x2, trade1=beetroot*15+=>emerald*1 0/16 p0.05 x2}
+  msg [[EcoEgg] VillagerExperience: 0->0]
+HATCH V_mason_l4_nosite ok
+  was {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=mason, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=170, getVillagerLevel=4, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5}
+  now {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=mason, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=170, getVillagerLevel=4, getVillagerType=plains, health=20.00, isAdult=true, job=world,1672,-60,0, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5}
+RECHECK after600t V_librarian_l1_x0 ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=world,1000,-60,0, speed=0.50000, trade0=paper*24+=>emerald*1 0/16 p0.05 x2, trade1=emerald*14+book*1+=>enchanted_book*1[Ssweeping1] 0/12 p0.2 x1}
+RECHECK after600t V_librarian_l5 ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=librarian, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=250, getVillagerLevel=5, getVillagerType=plains, health=20.00, isAdult=true, job=world,1096,-60,0, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5, trade3=emerald*2+arrow*5+=>tipped_arrow*5{p=empty,1} 2/12 p0.05 x5, trade4=emerald*3+=>white_banner*1{b=RED} 2/12 p0.05 x5, trade5=emerald*1+=>suspicious_stew*1{stew=1} 2/12 p0.05 x5, trade6=emerald*13+compass*1+=>filled_map*1{map=3} 2/12 p0.05 x5}
+RECHECK after600t V_cleric_l3 ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=cleric, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=80, getVillagerLevel=3, getVillagerType=plains, health=20.00, isAdult=true, job=world,1192,-60,0, speed=0.50000, trade0=rabbit_foot*2+=>emerald*1 0/12 p0.05 x20, trade1=emerald*4+=>glowstone*1 0/12 p0.05 x10}
+RECHECK after600t V_weaponsmith_l2 ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=weaponsmith, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=12, getVillagerLevel=2, getVillagerType=plains, health=20.00, isAdult=true, job=world,1288,-60,0, speed=0.50000, trade0=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5}
+RECHECK after600t V_none ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+RECHECK after600t V_nitwit ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=nitwit, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+RECHECK after600t V_farmer_l1_nosite ticks=600 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=none, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=0, getVillagerLevel=1, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000}
+RECHECK after600t V_mason_l4_nosite ticks=599 {canBreed=true, effects=[], equip=-|-|-|-|-|-, getCustomName=null, getMaxHealth=20.0000, getProfession=mason, getRemoveWhenFarAway=true, getType=villager, getVillagerExperience=170, getVillagerLevel=4, getVillagerType=plains, health=20.00, isAdult=true, job=null, speed=0.50000, trade0=emerald*20+book*1+=>enchanted_book*1[Smending1] 2/12 p0.05 x5, trade1=emerald*30+=>diamond_sword*1{n=§b名剣}{l=[§7説明1, line2]}[looting2, sharpness3]{d=7} 2/12 p0.05 x5, trade2=emerald*7+=>leather_chestplate*1{c=3368601} 2/12 p0.05 x5}
