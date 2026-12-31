@@ -1,0 +1,10 @@
+used: false
+mobid: 4
+maxhealth: 80.0
+health: 80.0
+potioneffectlist: []
+gen_user: Tester
+gen_type: ELDER_GUARDIAN
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

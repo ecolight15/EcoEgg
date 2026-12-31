@@ -81,12 +81,12 @@ public class SimpleEquipment implements ConfigurationSerializable {
 
     public static SimpleEquipment deserialize(Map<String, Object> trade) {
 
-        ItemStack helmet = ItemStack.deserialize((Map<String, Object>) trade.get("helmet"));
-        ItemStack chestPlate = ItemStack.deserialize((Map<String, Object>) trade.get("chestPlate"));
-        ItemStack leggings = ItemStack.deserialize((Map<String, Object>) trade.get("leggings"));
-        ItemStack boots = ItemStack.deserialize((Map<String, Object>) trade.get("boots"));
-        ItemStack mainHand = ItemStack.deserialize((Map<String, Object>) trade.get("mainHand"));
-        ItemStack offHand = ItemStack.deserialize((Map<String, Object>) trade.get("offHand"));
+        ItemStack helmet = EcoEggItems.deserialize((Map<String, Object>) trade.get("helmet"));
+        ItemStack chestPlate = EcoEggItems.deserialize((Map<String, Object>) trade.get("chestPlate"));
+        ItemStack leggings = EcoEggItems.deserialize((Map<String, Object>) trade.get("leggings"));
+        ItemStack boots = EcoEggItems.deserialize((Map<String, Object>) trade.get("boots"));
+        ItemStack mainHand = EcoEggItems.deserialize((Map<String, Object>) trade.get("mainHand"));
+        ItemStack offHand = EcoEggItems.deserialize((Map<String, Object>) trade.get("offHand"));
 
         return new SimpleEquipment(helmet,chestPlate,leggings,boots,mainHand,offHand);
 

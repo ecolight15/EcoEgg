@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import jp.minecraftuser.ecoegg.DropParam;
+import jp.minecraftuser.ecoegg.EcoEggNames;
 import jp.minecraftuser.ecoframework.ConfigFrame;
 import jp.minecraftuser.ecoframework.PluginFrame;
 import org.bukkit.configuration.Configuration;
@@ -40,7 +41,8 @@ public class EcoEggConfig extends ConfigFrame {
                     // MOB名からEntityTypeに変更
                     EntityType entityType;
                     try {
-                        entityType = EntityType.valueOf(mobs[1].toUpperCase());
+                        // 旧名(MUSHROOM_COW等)で書かれていれば新名として扱う
+                        entityType = EntityType.valueOf(EcoEggNames.currentEntityTypeName(mobs[1].toUpperCase()));
                     }catch (java.lang.IllegalArgumentException e){
                         // 変換失敗は次の定義へ
                         log.warning("無効なMOB指定が存在します["+mobs[1]+"]");

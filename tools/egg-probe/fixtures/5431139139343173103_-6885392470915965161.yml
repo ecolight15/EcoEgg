@@ -1,0 +1,42 @@
+used: false
+mobid: 120
+maxhealth: 20.0
+health: 20.0
+villagersimpletradelist:
+- input_item_0:
+    v: 3700
+    type: POTATO
+    amount: 26
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: EMERALD
+  uses: 0
+  max_uses: 16
+  price_multiplier: 0.05
+  villager_experience: 2
+- input_item_0:
+    v: 3700
+    type: BEETROOT
+    amount: 15
+  input_item_1:
+    v: 3700
+    type: AIR
+  output_item:
+    v: 3700
+    type: EMERALD
+  uses: 0
+  max_uses: 16
+  price_multiplier: 0.05
+  villager_experience: 2
+villagerprofession: FARMER
+villagerexperience: 0
+villagerlevel: 1
+potioneffectlist: []
+gen_user: Tester
+gen_type: VILLAGER
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

@@ -1,0 +1,21 @@
+used: false
+mobid: 100
+maxhealth: 23.0
+health: 23.0
+maxdomestication: 100
+domestication: 0
+style: WHITE_DOTS
+color: DARK_BROWN
+jumpstrength: 0.6071439852758536
+variant: HORSE
+speed: 0.24499312898625178
+bleed: true
+tamed: false
+child: false
+age: 0
+potioneffectlist: []
+gen_user: Tester
+gen_type: HORSE
+gen_date: 2024/01/01 00:00:00
+gen_plugin_version: '1.13'
+date: 0

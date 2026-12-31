@@ -12,22 +12,33 @@ EcoEggは、MinecraftのSpigotプラグインで、MOBを卵に変換する機�
 - **包括的なコマンドシステム**: 管理とプレイヤー向けの豊富なコマンド
 
 ### 対応MOB
-BAT, BEE, BLAZE, CAVE_SPIDER, CHICKEN, CAT, COD, COW, CREEPER, DOLPHIN, DONKEY, DROWNED, ELDER_GUARDIAN, ENDERMAN, ENDERMITE, EVOKER, FOX, GHAST, GUARDIAN, HORSE, HUSK, LLAMA, MAGMA_CUBE, MOOSHROOM, MULE, OCELOT, PANDA, PARROT, PHANTOM, PIG, PILLAGER, POLAR_BEAR, PUFFERFISH, RABBIT, RAVAGER, SALMON, SHEEP, SHULKER, SILVERFISH, SKELETON, SKELETON_HORSE, SLIME, SPIDER, SQUID, STRAY, TRADER_LLAMA, TROPICAL_FISH, TURTLE, VEX, VILLAGER, VINDICATOR, WANDERING_TRADER, WITCH, WITHER_SKELETON, WOLF, ZOMBIE, ZOMBIE_HORSE, ZOMBIE_PIGMAN, ZOMBIE_VILLAGER
+ALLAY, ARMADILLO, AXOLOTL, BAT, BEE, BLAZE, BOGGED, BREEZE, CAMEL, CAMEL_HUSK, CAT, CAVE_SPIDER, CHICKEN, COD, COPPER_GOLEM, COW, CREAKING, CREEPER, DOLPHIN, DONKEY, DROWNED, ELDER_GUARDIAN, ENDERMAN, ENDERMITE, EVOKER, FOX, FROG, GHAST, GLOW_SQUID, GOAT, GUARDIAN, HAPPY_GHAST, HOGLIN, HORSE, HUSK, IRON_GOLEM, LLAMA, MAGMA_CUBE, MOOSHROOM, MULE, NAUTILUS, OCELOT, PANDA, PARCHED, PARROT, PHANTOM, PIG, PIGLIN, PIGLIN_BRUTE, PILLAGER, POLAR_BEAR, PUFFERFISH, RABBIT, RAVAGER, SALMON, SHEEP, SHULKER, SILVERFISH, SKELETON, SKELETON_HORSE, SLIME, SNIFFER, SNOW_GOLEM, SPIDER, SQUID, STRAY, STRIDER, SULFUR_CUBE, TADPOLE, TRADER_LLAMA, TROPICAL_FISH, TURTLE, VEX, VILLAGER, VINDICATOR, WANDERING_TRADER, WITCH, WITHER_SKELETON, WOLF, ZOGLIN, ZOMBIE, ZOMBIE_HORSE, ZOMBIE_NAUTILUS, ZOMBIE_VILLAGER, ZOMBIFIED_PIGLIN
 
 ## インストール
 
 ### 必要条件
-- **Minecraft**: 1.20.4以上
-- **Spigot/Paper**: 1.20.4以上
-- **Java**: 17以上
-- **EcoFramework**: 必須依存関係
-- **WorldGuard**: オプション（地域保護機能を使用する場合）
+- **Minecraft**: 26.3以上
+- **Spigot/Paper**: 26.3以上（Paperを推奨。Spigotでは、銅ゴーレムの錆など一部の状態を引き継げません）
+- **Java**: 25以上
+- **EcoFramework**: 必須依存関係（0.30）
+- **WorldGuard**: オプション（地域保護機能を使用する場合。7.0.22で確認）
 
 ### インストール手順
 1. [EcoFramework](https://github.com/ecolight15/EcoFramework)をダウンロードし、`plugins`フォルダに配置
 2. EcoEggプラグイン(.jar)を`plugins`フォルダに配置
 3. サーバーを再起動
 4. 必要に応じて設定ファイルを編集
+
+### 1.13からの更新手順
+1. サーバーを停止し、`plugins/EcoEgg`フォルダとワールドをバックアップ
+2. `plugins/EcoEgg`フォルダを共有しているサーバーは、すべて同時に更新
+3. EcoEggとEcoFrameworkのプラグイン(.jar)を差し替え
+4. `config.yml`の`pages`に、新しく対応したMOBを追記（自動では追加されません）
+5. サーバーを起動
+
+- 1.13以前で作成した卵は、そのまま孵化できます
+- 1.14で保存した卵は、1.13では孵化できない場合があります。元のバージョンに戻す場合は、バックアップから復元してください
+- `spigot.yml`を作り直すと、最大HPの上限（`settings.attribute.maxHealth.max`）が下がる場合があります。以前の値を引き継いでください
 
 ## 設定
 
@@ -133,11 +144,13 @@ A: `/ece reload`コマンドで設定を再読み込みしてください
 
 ## 開発情報
 
-- **バージョン**: 1.13
+- **バージョン**: 1.14
 - **作者**: ecolight
 - **ライセンス**: GNU Lesser General Public License v3.0
-- **依存関係**: EcoFramework 0.21+
-- **対応API**: Bukkit API 1.20.4+
+- **依存関係**: EcoFramework 0.30
+- **対応API**: Spigot API 26.3
+- **ビルド**: JDK 25とMavenを使用（`mvn package`）
+- **動作検証**: [tools/egg-probe](tools/egg-probe/README.md)を参照
 
 ## ライセンス
 

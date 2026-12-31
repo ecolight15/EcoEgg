@@ -1,5 +1,7 @@
 package jp.minecraftuser.ecoegg.mob;
 
+import jp.minecraftuser.ecoegg.EcoEggNames;
+import jp.minecraftuser.ecoegg.PaperMobs;
 import jp.minecraftuser.ecoegg.SimpleTradeRecipe;
 import jp.minecraftuser.ecoegg.SimpleEquipment;
 import jp.minecraftuser.ecoegg.Version;
@@ -21,6 +23,9 @@ import java.util.Map;
 import java.util.logging.Level;
 
 public class CreateMob {
+    private static final double OLD_TAMED_WOLF_MAX_HEALTH = 20;
+    private static final double TAMED_WOLF_MAX_HEALTH = 40;
+
     private LivingEntity entity;
     private EntityType entityType;
     private Player player;
@@ -45,7 +50,7 @@ public class CreateMob {
         if (load.getMobType() != -1) {
             entityType = EntityType.fromId(load.getMobType());
         } else {
-            entityType = EntityType.valueOf(load.getGenType());
+            entityType = EntityType.valueOf(EcoEggNames.currentEntityTypeName(load.getGenType()));
         }
 
         if (isOldFormatEgg()) {
@@ -66,11 +71,7 @@ public class CreateMob {
 
 
             entity.setMaxHealth(load.getMaxHealth());
-            if (load.getHealth() <= 1) {
-                entity.setHealth(1);
-            } else {
-                entity.setHealth(load.getHealth());
-            }
+            restoreHealth();
 
 
             String name = load.getCustomName();
@@ -127,6 +128,21 @@ public class CreateMob {
             if (entity instanceof Frog) {
                 createFrog();
             }
+            if (entity instanceof Cow) {
+                createCow();
+            }
+            if (entity instanceof Pig) {
+                createPig();
+            }
+            if (entity instanceof Chicken) {
+                createChicken();
+            }
+            if (entity instanceof ZombieNautilus) {
+                createZombieNautilus();
+            }
+            if (entity instanceof Salmon) {
+                createSalmon();
+            }
 
             if (entity instanceof Tameable) {
                 setTame();
@@ -137,13 +153,38 @@ public class CreateMob {
             if (entity instanceof Villager) {
                 createVillager();
             }
+            if (entity instanceof Ageable && !(entity instanceof Zombie)) {
+                createAge();
+            }
+            if (entity instanceof Tadpole) {
+                createTadpole();
+            }
+            if (entity instanceof CopperGolem) {
+                createCopperGolem();
+            }
+            // 記録が無い旧卵は刈っていないものとする
+            if (entity instanceof Bogged) {
+                ((Bogged) entity).setSheared(load.getSheared());
+            }
             if (entity instanceof Zombie || entity instanceof Skeleton) {
                 createEntityEquipment();
             }
 
             createPotionEffect();
-        } catch (Exception e) {
+
+            // 飼い慣らしなどで最大HPが変わるため、保存された最大HPとHPに戻す（新形式の卵のみ）
             if (!isOldFormatEgg()) {
+                if (isTamedWolfBefore1205()) {
+                    entity.setMaxHealth(TAMED_WOLF_MAX_HEALTH);
+                    entity.setHealth(Math.min(Math.max(load.getHealth(), 1) * 2, entity.getMaxHealth()));
+                } else {
+                    entity.setMaxHealth(load.getMaxHealth());
+                    restoreHealth();
+                }
+            }
+        } catch (Exception | LinkageError e) {
+            //LinkageErrorはサーバー側のAPIが変わったとき。MOBだけ残って卵が減らないのを防ぐ
+            if (!isOldFormatEgg() || e instanceof LinkageError) {
                 //復元に失敗した場合はキャンセルする
                 plg.getLogger().log(Level.SEVERE, "Mobの復元に失敗しました");
                 e.printStackTrace();
@@ -154,6 +195,26 @@ public class CreateMob {
 
 
         return entity;
+    }
+
+    /**
+     * HPを保存値に合わせる。最大HPを超えないように抑える
+     * （サーバーの上限は 1.20.4 の 2048 から 26.4.1 で 1024 に下がった。超えると例外になり、
+     * 旧形式の卵では名前などの残りの復元が飛ばされる）
+     */
+    private void restoreHealth() {
+        double health = load.getHealth() <= 1 ? 1 : load.getHealth();
+        entity.setHealth(Math.min(health, entity.getMaxHealth()));
+    }
+
+    /**
+     * 飼い慣らした狼の最大HPが 20 だった版（1.20.4 以前）の卵か。
+     * マイクラ本来のワールド更新では、最大HPがちょうど 20 の飼い慣らした狼だけ、最大HPとHPが2倍になる
+     * （26.4.1 で確認）。卵から出した狼も同じ強さにする。1.14 以降で作った卵の 20 は、本当に 20 の狼なので変えない
+     */
+    private boolean isTamedWolfBefore1205() {
+        return entity instanceof Wolf && load.getTamed() && load.getMaxHealth() == OLD_TAMED_WOLF_MAX_HEALTH
+                && !Version.compare("1.14", load.getPluginVersion());
     }
 
     private void createZombie() {
@@ -189,8 +250,35 @@ public class CreateMob {
 
     private void createWolf() {
         Wolf wolf = (Wolf) entity;
+        // 首輪の色より先に種類を設定する（旧形式の卵は首輪の色が無く、そこで例外になるため）
+        wolf.setVariant(load.getWolfVariant());
         wolf.setCollarColor(load.getDyeColor());
         wolf.setAngry(load.getAngry());
+    }
+
+    private void createCow() {
+        Cow cow = (Cow) entity;
+        cow.setVariant(load.getCowVariant());
+    }
+
+    private void createPig() {
+        Pig pig = (Pig) entity;
+        pig.setVariant(load.getPigVariant());
+    }
+
+    private void createChicken() {
+        Chicken chicken = (Chicken) entity;
+        chicken.setVariant(load.getChickenVariant());
+    }
+
+    private void createZombieNautilus() {
+        ZombieNautilus zombieNautilus = (ZombieNautilus) entity;
+        zombieNautilus.setVariant(load.getZombieNautilusVariant());
+    }
+
+    private void createSalmon() {
+        Salmon salmon = (Salmon) entity;
+        salmon.setVariant(load.getSalmonVariant());
     }
 
     private void createOcelot() {
@@ -232,7 +320,7 @@ public class CreateMob {
         horse.setAge(load.getAge());
 
         horse.setJumpStrength(load.getJumpStrength());
-        horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(load.getSpeed());
+        horse.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(load.getSpeed());
         horse.setBreed(load.getBreed());
     }
 
@@ -290,7 +378,7 @@ public class CreateMob {
             }
 
             villagerLevel = load.getVillagerCareerLevel();
-            Utl.sendPluginMessage(plg, player, "profession: " + old_profession + "->" + villagerProfession);
+            Utl.sendPluginMessage(plg, player, "profession: " + old_profession + "->" + villagerProfession.getKey());
 
         }
         //1~5の範囲に収めないとエラーが発生するので設定
@@ -312,29 +400,16 @@ public class CreateMob {
 
         //カーソルを当てているブロックを職業ブロックに設定する
         //関係ないブロックの場合は反映されない模様
+        //Villager#setMemory(JOB_SITE) はレベル2以上の村人だと紐づけが残らないので使わない(1.20.4, 26.4.1で確認)
         long mostSigBits = villager.getUniqueId().getMostSignificantBits();
         long leastSigBits = villager.getUniqueId().getLeastSignificantBits();
         String UUID_NBT = "[I;" + (int) (mostSigBits >> 32) + "," + (int) mostSigBits + "," + (int) (leastSigBits >> 32) + "," + (int) leastSigBits + "]";
         int site_loc_x = site_loc.getBlockX();
         int site_loc_Y = site_loc.getBlockY();
         int site_loc_z = site_loc.getBlockZ();
-        String dimension_name = "overworld";
-        switch (loc.getWorld().getName()) {
-            case "world":
-                dimension_name = "overworld";
-                break;
-            case "world_nether":
-                dimension_name = "the_nether";
-                break;
-            case "world_the_end":
-                dimension_name = "the_end";
-                break;
-            default:
-                dimension_name = loc.getWorld().getName();
-                break;
-        }
+        String dimension_key = loc.getWorld().getKey().toString();
 
-        String command = "data merge entity @e[nbt={UUID:" + UUID_NBT + "},limit=1] {Brain:{memories:{\"minecraft:job_site\":{value:{pos:[I;" + site_loc_x + "," + site_loc_Y + "," + site_loc_z + "],dimension:\"minecraft:" + dimension_name + "\"}}}}}";
+        String command = "data merge entity @e[nbt={UUID:" + UUID_NBT + "},limit=1] {Brain:{memories:{\"minecraft:job_site\":{value:{pos:[I;" + site_loc_x + "," + site_loc_Y + "," + site_loc_z + "],dimension:\"" + dimension_key + "\"}}}}}";
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
 
         villager.setRecipes(trade_list);
@@ -428,6 +503,44 @@ public class CreateMob {
             animals.setAdult();
         }
         animals.setBreed(load.getBreed());
+    }
+
+    /**
+     * 子供かどうか、成長の残り時間、成長を止めた状態を戻す。記録が無い旧卵は出現したときのまま
+     */
+    private void createAge() {
+        if (!load.hasChild()) return;
+        Ageable ageable = (Ageable) entity;
+        if (load.getChild()) {
+            ageable.setBaby();
+            if (load.getAge() < 0) {
+                ageable.setAge(load.getAge());
+            }
+        } else if (!(entity instanceof Animals)) {
+            ageable.setAdult();
+        }
+        if (load.getAgeLock()) {
+            ageable.setAgeLock(true);
+        }
+    }
+
+    private void createTadpole() {
+        if (load.getAgeLock()) {
+            PaperMobs.setAgeLock((Tadpole) entity, true);
+        }
+    }
+
+    /**
+     * 錆び具合と錆止めを戻す。記録が無い旧卵は出現したときのまま
+     */
+    private void createCopperGolem() {
+        CopperGolem golem = (CopperGolem) entity;
+        if (load.getGolemWeathering() != null) {
+            PaperMobs.setWeathering(golem, load.getGolemWeathering());
+        }
+        if (load.getGolemWaxed()) {
+            PaperMobs.setWaxed(golem);
+        }
     }
 
     private void createPotionEffect() {
