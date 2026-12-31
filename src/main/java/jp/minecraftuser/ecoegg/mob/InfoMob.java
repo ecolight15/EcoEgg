@@ -1,5 +1,6 @@
 package jp.minecraftuser.ecoegg.mob;
 
+import jp.minecraftuser.ecoegg.EcoEggUtil;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 
@@ -100,7 +101,7 @@ public class InfoMob {
         if (entity instanceof Villager) {
             showVillager();
         }
-        if (entity instanceof Zombie || entity instanceof Skeleton) {
+        if (EcoEggUtil.savesEquipment(entity)) {
             showEntityEquipment();
         }
         showPotionEffect();
@@ -217,9 +218,8 @@ public class InfoMob {
         Utl.sendPluginMessage(plg, player, "ChestPlate:" + entityEquipment.getChestplate().getType().name());
         Utl.sendPluginMessage(plg, player, "Leggings:" + entityEquipment.getLeggings().getType().name());
         Utl.sendPluginMessage(plg, player, "Boots:" + entityEquipment.getBoots().getType().name());
-        Utl.sendPluginMessage(plg, player, "MainHand:" + entityEquipment.getHelmet().getType().name());
-        Utl.sendPluginMessage(plg, player, "OffHand:" + entityEquipment.getItemInMainHand().getType().name());
-        Utl.sendPluginMessage(plg, player, "Helmet:" + entityEquipment.getItemInOffHand().getType().name());
+        Utl.sendPluginMessage(plg, player, "MainHand:" + entityEquipment.getItemInMainHand().getType().name());
+        Utl.sendPluginMessage(plg, player, "OffHand:" + entityEquipment.getItemInOffHand().getType().name());
         Utl.sendPluginMessage(plg, player, "----装備品ここまで----");
 
 
@@ -248,6 +248,7 @@ public class InfoMob {
             Utl.sendPluginMessage(plg, player, "取引を更新すると職業を取得できます");
             return;
         }
+        Utl.sendPluginMessage(plg, player, "VillagerType:" + villager.getVillagerType().getKey());
         Utl.sendPluginMessage(plg, player, "VillagerExperience" + villager.getVillagerExperience());
         Utl.sendPluginMessage(plg, player, "VillagerLevel:" + villager.getVillagerLevel());
 

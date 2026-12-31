@@ -1,5 +1,6 @@
 package jp.minecraftuser.ecoegg.mob;
 
+import jp.minecraftuser.ecoegg.EcoEggUtil;
 import jp.minecraftuser.ecoegg.PaperMobs;
 import jp.minecraftuser.ecoegg.SimpleTradeRecipe;
 import jp.minecraftuser.ecoegg.SimpleEquipment;
@@ -10,15 +11,17 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 import java.util.logging.Level;
 
 public class SaveMob {
+    private static final double HEALTH_PER_BOOST_LEVEL = 4;
 
     private LivingEntity entity;
     private Player player;
@@ -27,6 +30,8 @@ public class SaveMob {
     private LoaderMob save;
     private PluginFrame plg;
     private boolean cancel;
+    /** 卵に保存しない持ち物。卵化が決まってから dropItems() で落とす */
+    private final List<ItemStack> drops = new ArrayList<>();
 
     public SaveMob(LivingEntity entity, Player player, Location loc, LoaderMob save, PluginFrame plg) {
         this.entity = entity;
@@ -40,7 +45,8 @@ public class SaveMob {
         save.setUsed(false);
         save.setMobType((byte) entity.getType().getTypeId());
         save.setCustomName(entity.getCustomName());
-        save.setMaxHealth(entity.getMaxHealth());
+        save.setMaxHealth(maxHealthWithoutBoost());
+        save.setPersistent(!entity.getRemoveWhenFarAway() || PaperMobs.isFromBucket(entity));
         save.setHealth(entity.getHealth());
 
 
@@ -116,7 +122,14 @@ public class SaveMob {
         if (entity instanceof Bogged) {
             save.setSheared(((Bogged) entity).isSheared());
         }
-        if (entity instanceof Zombie || entity instanceof Skeleton) {
+        if (entity instanceof Snowman) {
+            save.setDerp(((Snowman) entity).isDerp());
+        }
+        if (entity instanceof Goat) {
+            Goat goat = (Goat) entity;
+            save.setGoat(goat.isScreaming(), goat.hasLeftHorn(), goat.hasRightHorn());
+        }
+        if (EcoEggUtil.savesEquipment(entity)) {
             saveEntityEquipment();
         }
         if (entity instanceof Cow) {
@@ -134,12 +147,23 @@ public class SaveMob {
         if (entity instanceof Salmon) {
             saveSalmon();
         }
-        dropEquipmentSlots();
+        collectEquipmentDrops();
         savePotionEffect();
 
 
     }
 
+
+    /**
+     * 体力増強で増えた分を除いた最大HP。効果は別に保存して孵化のときに付け直すので、
+     * 含めたまま保存すると、卵にするたびに最大HPが増える
+     */
+    private double maxHealthWithoutBoost() {
+        double maxHealth = entity.getMaxHealth();
+        PotionEffect boost = entity.getPotionEffect(PotionEffectType.HEALTH_BOOST);
+        if (boost == null) return maxHealth;
+        return Math.max(1, maxHealth - HEALTH_PER_BOOST_LEVEL * (boost.getAmplifier() + 1));
+    }
 
     private void saveZombie() {
         Zombie zombie = (Zombie) entity;
@@ -194,42 +218,69 @@ public class SaveMob {
     }
 
     /**
-     * 鎧・ハーネス・鞍は卵化の際に消えてしまうので、地面に落とす
-     * 落とした後にMOBのスロットを空にする（後の処理で卵化が中止されても、アイテムが増えないようにするため）
+     * 卵に保存しない持ち物を地面に落とす。卵の保存に成功し、MOBを消す直前に呼ぶ
+     * （先に落とすと、卵化が中止されたときにMOBの持ち物と合わせて増えてしまう）
      */
-    private void dropEquipmentSlots() {
+    public void dropItems() {
+        for (ItemStack item : drops) {
+            entity.getWorld().dropItem(loc, item);
+        }
+        drops.clear();
+    }
+
+    private void addDrop(ItemStack item) {
+        if (item == null || item.getType() == Material.AIR) return;
+        drops.add(item.clone());
+    }
+
+    /**
+     * 卵に保存しない持ち物を、地面に落とすものに加える。倒せば必ず手に入る物だけにする
+     */
+    private void collectEquipmentDrops() {
         if (entity instanceof Wolf || entity instanceof HappyGhast) {
-            dropEquipmentSlot(EquipmentSlot.BODY);
+            addEquipmentDrop(EquipmentSlot.BODY);
         }
         if (entity instanceof AbstractNautilus) {
-            dropEquipmentSlot(EquipmentSlot.BODY);
-            dropEquipmentSlot(EquipmentSlot.SADDLE);
+            addEquipmentDrop(EquipmentSlot.BODY);
+            addEquipmentDrop(EquipmentSlot.SADDLE);
         }
         if (entity instanceof Pig || entity instanceof Strider) {
-            dropEquipmentSlot(EquipmentSlot.SADDLE);
+            addEquipmentDrop(EquipmentSlot.SADDLE);
         }
         if (entity instanceof SulfurCube) {
-            dropEquipmentSlot(EquipmentSlot.BODY);
+            addEquipmentDrop(EquipmentSlot.BODY);
+        }
+        if (entity instanceof Fox || entity instanceof Allay || entity instanceof CopperGolem
+                || entity instanceof Dolphin || entity instanceof Panda) {
+            addEquipmentDrop(EquipmentSlot.HAND);
         }
         if (entity instanceof CopperGolem) {
-            dropEquipmentSlot(EquipmentSlot.HAND);
             // アイアンゴーレムからもらって頭に付けたポピー（サーバー内部では鞍の枠）
-            dropEquipmentSlot(EquipmentSlot.SADDLE);
+            addEquipmentDrop(EquipmentSlot.SADDLE);
+        }
+        if (entity instanceof Allay) {
+            for (ItemStack item : ((Allay) entity).getInventory().getContents()) {
+                addDrop(item);
+            }
+        }
+        if (entity instanceof ChestedHorse && ((ChestedHorse) entity).isCarryingChest()) {
+            addDrop(new ItemStack(Material.CHEST));
+        }
+        if (entity.isLeashed()) {
+            addDrop(new ItemStack(Material.LEAD));
         }
     }
 
-    private void dropEquipmentSlot(EquipmentSlot slot) {
+    private void addEquipmentDrop(EquipmentSlot slot) {
         EntityEquipment equipment = entity.getEquipment();
         if (equipment == null) return;
-        ItemStack item = equipment.getItem(slot);
-        if (item == null || item.getType() == Material.AIR) return;
-        entity.getWorld().dropItem(loc, item.clone());
-        equipment.setItem(slot, new ItemStack(Material.AIR));
+        addDrop(equipment.getItem(slot));
     }
 
     private void saveOcelot() {
         Ocelot ocelot = (Ocelot) entity;
         save.setOcelotType(ocelot.getCatType());
+        save.setTrusting(ocelot.isTrusting());
     }
 
     private void saveParrot() {
@@ -244,27 +295,17 @@ public class SaveMob {
         save.setTropicalFishPatternColor(tropicalFish.getPatternColor());
     }
 
-    /**
-     * 馬の仲間の装備と荷物を地面に落とす。
-     * 落とした後にMOBが残るとアイテムが増えるので、保存の途中では呼ばず、MOBを消す直前に1回だけ呼ぶ。
-     * 鞍と馬鎧もインベントリに入っているので、装備欄からは落とさない（馬鎧が2個になる）
-     */
-    public void dropItems() {
-        if (!(entity instanceof AbstractHorse)) return;
-        Inventory inventory = ((AbstractHorse) entity).getInventory();
-        List<ItemStack> items = new LinkedList<>();
-        for (ItemStack item : inventory.getContents()) {
-            if (item == null || item.getType() == Material.AIR) continue;
-            items.add(item.clone());
-        }
-        inventory.clear();
-        for (ItemStack item : items) {
-            entity.getWorld().dropItem(loc, item);
-        }
-    }
-
     private void saveHorse() {
         AbstractHorse horse = (AbstractHorse) entity;
+        // 装備とインベントリ内アイテムドロップ
+        for (ItemStack item : horse.getEquipment().getArmorContents()) {
+            addDrop(item);
+        }
+        for (ItemStack item : horse.getInventory().getContents()) {
+            addDrop(item);
+        }
+
+        // 保存
         save.setMaxDomestication(horse.getMaxDomestication());
         save.setDomestication(horse.getDomestication());
         if (horse instanceof Horse) {
@@ -312,6 +353,7 @@ public class SaveMob {
             cancel = true;
             return;
         }
+        save.setVillagerType(villager.getVillagerType());
         save.setVillagerExperience(villager.getVillagerExperience());
         save.setVillagerLevel(villager.getVillagerLevel());
 
@@ -335,9 +377,11 @@ public class SaveMob {
         save.setFoxType(fox.getFoxType());
         if(fox.getFirstTrustedPlayer() != null){
             save.setFoxFirstTrustedPlayer(fox.getFirstTrustedPlayer().getName());
+            save.setFoxFirstTrustedPlayerUuid(fox.getFirstTrustedPlayer().getUniqueId());
         }
         if(fox.getSecondTrustedPlayer() != null){
             save.setFoxSecondTrustedPlayer(fox.getSecondTrustedPlayer().getName());
+            save.setFoxSecondTrustedPlayerUuid(fox.getSecondTrustedPlayer().getUniqueId());
         }
     }
     private void saveMushroomCow(){
@@ -359,7 +403,10 @@ public class SaveMob {
         Tameable tame_entity = (Tameable) entity;
 
         // 保存
-        if (tame_entity.getOwner() != null) save.setOwner(tame_entity.getOwner().getName());
+        if (tame_entity.getOwner() != null) {
+            save.setOwner(tame_entity.getOwner().getName());
+            save.setOwnerUuid(tame_entity.getOwner().getUniqueId());
+        }
         save.setTamed(tame_entity.isTamed());
     }
 
@@ -367,6 +414,7 @@ public class SaveMob {
      * 子供かどうか、成長の残り時間、金のタンポポで成長を止めたかを保存する
      */
     private void saveTadpole() {
+        save.setAge(((Tadpole) entity).getAge());
         Boolean ageLock = PaperMobs.getAgeLock((Tadpole) entity);
         if (ageLock != null) save.setAgeLock(ageLock);
     }

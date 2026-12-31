@@ -21,14 +21,15 @@ phase() { # phase <サーバー> <検証の種類>
   grep -q "PROBE-DONE $2" "$WORK/out-$1/$2.server.log" || echo "NG: $1/$2 が最後まで動いていない → $WORK/out-$1/$2.server.log" | tee -a "$WORK/ng.txt"
 }
 : > "$WORK/ng.txt"; mkdir -p "$WORK/old/plugins/EcoEgg" "$WORK/out-old"; cp "$H/fixtures/"*.yml "$WORK/old/plugins/EcoEgg/"; cp "$H/fixtures/index.txt" "$WORK/out-old/"
-(phase old hatch; phase old recheck) & (phase new native; phase new recheck) & (phase event listen; phase event exp) & (phase ages ages) & wait
+(phase old hatch; phase old recheck) & (phase new native; phase new recheck) & (phase event listen; phase event exp; phase event kill) & (phase rules rules) & (phase ages ages) & wait
 for f in old/result-hatch new/result-native; do echo "== $f 成功 $(grep -c '^HATCH .*ok' "$WORK/out-$f.txt") 件"; grep -E 'CANCEL|FAIL|FATAL' "$WORK/out-$f.txt" | cut -c1-250; done
 echo "== 旧卵: 1.20.4 の孵化結果との違い"; python -X utf8 -I "$H/compare.py" "$WORK/out-old/result-hatch.txt" "$H/fixtures/expected-1.20.4.txt" 3
 echo "== 新しい卵: 往復での違い"; python -X utf8 -I "$H/compare.py" "$WORK/out-new/result-native.txt"
 echo "== 再起動後の村人"; grep -h RECHECK "$WORK/out-old/result-recheck.txt" "$WORK/out-new/result-recheck.txt" | cut -c1-600
-echo "== イベントと装備"; cat "$WORK/out-event/result-listen.txt"; grep DROPS "$WORK/out-event/result-exp.txt"; echo "== 子供と成長の停止"; cat "$WORK/out-ages/result-ages.txt"
+echo "== イベントと装備"; cat "$WORK/out-event/result-listen.txt"; grep DROPS "$WORK/out-event/result-exp.txt"; echo "== 引き継いだ装備が、倒したときに落ちないか"; grep KILL "$WORK/out-event/result-kill.txt"; echo "== 卵化と孵化の決まり"; grep -hvE "^RULE OK" "$WORK/out-ages/result-ages.txt" "$WORK/out-rules/result-rules.txt"
 # 終了コード: 途中で止まった・失敗した検証が1つでもあれば 1
 BAD=0; [ -s "$WORK/ng.txt" ] && BAD=1
 grep -qE 'CANCEL|FAIL|FATAL' "$WORK/out-old/result-hatch.txt" "$WORK/out-new/result-native.txt" && BAD=1
 grep -qE 'FATAL|^RULE NG' "$WORK"/out-*/result-*.txt && { BAD=1; grep -hE 'FATAL' "$WORK"/out-*/result-*.txt; }
+grep -q "^KILL-RESULT 問題のある種類=0" "$WORK/out-event/result-kill.txt" || { BAD=1; echo "NG: 装備を落とす種類がある、または kill が最後まで動いていない"; }
 [ $BAD = 0 ] && echo "== 判定: 失敗なし" || echo "== 判定: 失敗あり"; exit $BAD
