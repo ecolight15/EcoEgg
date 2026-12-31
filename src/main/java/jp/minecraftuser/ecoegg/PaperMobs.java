@@ -1,6 +1,7 @@
 package jp.minecraftuser.ecoegg;
 
 import org.bukkit.entity.CopperGolem;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.SulfurCube;
 import org.bukkit.entity.Tadpole;
 
@@ -54,6 +55,21 @@ public final class PaperMobs {
     /** スルファーキューブの導火線の残り。点火していなければ -1 */
     public static Integer getFuseTicks(SulfurCube cube) {
         return (Integer) call(find(SulfurCube.class, "getFuseTicks"), cube);
+    }
+
+    /** バケツから出した MOB か（離れても自然に消えない）。Spigot API には無い */
+    public static boolean isFromBucket(LivingEntity entity) {
+        Boolean fromBucket = (Boolean) call(findOn(entity, "io.papermc.paper.entity.Bucketable", "isFromBucket"), entity);
+        return fromBucket != null && fromBucket;
+    }
+
+    private static Method findOn(LivingEntity entity, String typeName, String name) {
+        try {
+            Class<?> type = Class.forName(typeName, false, entity.getClass().getClassLoader());
+            return type.isInstance(entity) ? find(type, name) : null;
+        } catch (ClassNotFoundException e) {
+            return null;
+        }
     }
 
     private static Object waxed() {

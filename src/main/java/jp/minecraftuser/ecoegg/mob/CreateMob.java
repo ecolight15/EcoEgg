@@ -1,6 +1,7 @@
 package jp.minecraftuser.ecoegg.mob;
 
 import jp.minecraftuser.ecoegg.EcoEggNames;
+import jp.minecraftuser.ecoegg.EcoEggUtil;
 import jp.minecraftuser.ecoegg.PaperMobs;
 import jp.minecraftuser.ecoegg.SimpleTradeRecipe;
 import jp.minecraftuser.ecoegg.SimpleEquipment;
@@ -11,15 +12,18 @@ import jp.minecraftuser.ecoframework.Utl;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.logging.Level;
 
 public class CreateMob {
@@ -35,6 +39,7 @@ public class CreateMob {
     private LoaderMob load;
     private PluginFrame plg;
     private boolean cancel = false;
+    private boolean spawnRejected = false;
 
     public CreateMob(Player player, Material material, Location loc, Location site_loc, LoaderMob load, PluginFrame plg) {
         this.player = player;
@@ -62,8 +67,9 @@ public class CreateMob {
             }
         }
 
-        entity = (LivingEntity) player.getWorld().spawnEntity(loc, entityType);
+        entity = spawn();
         try {
+            clearSpawnedItems();
             if (material == Material.SOUL_SAND) {
                 Utl.sendPluginMessage(plg, player, "ノーマルのモンスターエッグとして使用しました");
                 return entity;
@@ -166,7 +172,17 @@ public class CreateMob {
             if (entity instanceof Bogged) {
                 ((Bogged) entity).setSheared(load.getSheared());
             }
-            if (entity instanceof Zombie || entity instanceof Skeleton) {
+            if (entity instanceof Snowman) {
+                ((Snowman) entity).setDerp(load.getDerp());
+            }
+            // 子供・大人にすると角が変わるので、年齢を戻した後に行う
+            if (entity instanceof Goat && load.hasGoat()) {
+                createGoat();
+            }
+            if (load.getPersistent()) {
+                entity.setRemoveWhenFarAway(false);
+            }
+            if (EcoEggUtil.savesEquipment(entity)) {
                 createEntityEquipment();
             }
 
@@ -198,6 +214,34 @@ public class CreateMob {
     }
 
     /**
+     * MOBを世界に出す。出現を止められたら、いっしょに出た乗り手や乗り物も残さない
+     */
+    private LivingEntity spawn() {
+        // 確率で付く乗り手や乗り物。出現を止められたMOBからは外れて辿れなくなるので、出る前に控える
+        List<Entity> companions = new ArrayList<>();
+        Entity spawned = player.getWorld().spawn(loc, entityType.getEntityClass(), true, mob -> {
+            addPassengers(mob, companions);
+            // もとから近くにいた鶏に乗ることもあるので、いま出たものだけを控える
+            Entity vehicle = mob.getVehicle();
+            if (vehicle != null && vehicle.getTicksLived() <= 1) companions.add(vehicle);
+        });
+        // WorldGuard などのプラグインに出現を止められても、例外にはならない
+        if (!spawned.isValid()) {
+            spawnRejected = true;
+            spawned.remove();
+            companions.forEach(Entity::remove);
+        }
+        return (LivingEntity) spawned;
+    }
+
+    private static void addPassengers(Entity mob, List<Entity> found) {
+        for (Entity passenger : mob.getPassengers()) {
+            found.add(passenger);
+            addPassengers(passenger, found);
+        }
+    }
+
+    /**
      * HPを保存値に合わせる。最大HPを超えないように抑える
      * （サーバーの上限は 1.20.4 の 2048 から 26.4.1 で 1024 に下がった。超えると例外になり、
      * 旧形式の卵では名前などの残りの復元が飛ばされる）
@@ -205,6 +249,16 @@ public class CreateMob {
     private void restoreHealth() {
         double health = load.getHealth() <= 1 ? 1 : load.getHealth();
         entity.setHealth(Math.min(health, entity.getMaxHealth()));
+    }
+
+    /**
+     * 卵に UUID があれば UUID で、無い旧卵は名前でプレイヤーを探す
+     * @return どちらも無ければ null
+     */
+    private OfflinePlayer findPlayer(UUID uuid, String name) {
+        if (uuid != null) return plg.getServer().getOfflinePlayer(uuid);
+        if (name != null) return plg.getServer().getOfflinePlayer(name);
+        return null;
     }
 
     /**
@@ -284,6 +338,7 @@ public class CreateMob {
     private void createOcelot() {
         Ocelot ocelot = (Ocelot) entity;
         //ocelot.setCatType(load.getOcelotType());
+        ocelot.setTrusting(load.getTrusting());
     }
 
     private void createParrot() {
@@ -332,6 +387,8 @@ public class CreateMob {
 
         EntityEquipment entityEquipment = entity.getEquipment();
         List<Map<?, ?>> serialize_entityEquipment = load.getEntityEquipment();
+        // ゾンビとスケルトン以外は 1.13 まで保存していなかった
+        if (serialize_entityEquipment.isEmpty()) return;
         SimpleEquipment simpleEquipment = SimpleEquipment.deserialize((Map<String, Object>) serialize_entityEquipment.get(0));
         simpleEquipment.create_EntityEquipment(entityEquipment);//ここで設定
 
@@ -387,12 +444,17 @@ public class CreateMob {
             villagerLevel = Math.max(Math.min(villagerLevel, 5), 1);
             Utl.sendPluginMessage(plg, player, "VillagerLevel: " + oldVillagerLevel + "->" + villagerLevel);
         }
-        //villagerExperience復元用処理､Level1=0,2=10,3=50,4=100,5=150
+        //villagerExperience復元用処理､Level1=0,2=10,3=70,4=150,5=250(マイクラの各レベルの下限)
         if (villagerExperience == 0) {
             int oldVillagerExperience = villagerExperience;
-            int[] exp = {0, 0, 10, 50, 100, 150};
+            int[] exp = {0, 0, 10, 70, 150, 250};
             villagerExperience = exp[villagerLevel];
             Utl.sendPluginMessage(plg, player, "VillagerExperience: " + oldVillagerExperience + "->" + villagerExperience);
+        }
+        // 見た目で、これから追加される取引が変わる（漁師の舟、26.x の地図製作者の地図と旗）
+        Villager.Type villagerType = load.getVillagerType();
+        if (villagerType != null) {
+            villager.setVillagerType(villagerType);
         }
         villager.setProfession(villagerProfession);
         villager.setVillagerExperience(villagerExperience);
@@ -431,8 +493,6 @@ public class CreateMob {
     private void createFox() {
         Fox fox = (Fox) entity;
         boolean ownerreset = false;
-        String firstTrustedPlayer = load.getFoxFirstTrustedPlayer();
-        String secondTrustedPlayer = load.getFoxSecondTrustedPlayer();
         fox.setFoxType(load.getFoxType());
 
         if (material == Material.CARROTS) ownerreset = true;
@@ -440,11 +500,13 @@ public class CreateMob {
         if (ownerreset) {
             fox.setFirstTrustedPlayer(player);
         } else {
+            OfflinePlayer firstTrustedPlayer = findPlayer(load.getFoxFirstTrustedPlayerUuid(), load.getFoxFirstTrustedPlayer());
+            OfflinePlayer secondTrustedPlayer = findPlayer(load.getFoxSecondTrustedPlayerUuid(), load.getFoxSecondTrustedPlayer());
             if (firstTrustedPlayer != null) {
-                fox.setFirstTrustedPlayer(plg.getServer().getOfflinePlayer(firstTrustedPlayer));
+                fox.setFirstTrustedPlayer(firstTrustedPlayer);
             }
             if (secondTrustedPlayer != null) {
-                fox.setSecondTrustedPlayer(plg.getServer().getOfflinePlayer(secondTrustedPlayer));
+                fox.setSecondTrustedPlayer(secondTrustedPlayer);
             }
         }
     }
@@ -479,7 +541,6 @@ public class CreateMob {
 
     private void setTame() {
         Tameable tame_entity = (Tameable) entity;
-        String owner = load.getOwner();
         boolean ownerreset = false;
 
         if (material == Material.CARROTS) ownerreset = true;
@@ -487,7 +548,9 @@ public class CreateMob {
             Utl.sendPluginMessage(plg, player, "オーナーをリセットしました");
             tame_entity.setOwner(player);
         } else {
-            if (owner != null) tame_entity.setOwner(plg.getServer().getOfflinePlayer(owner));
+            // 名前での検索は通信で待つことがあるので、使うときだけ行う
+            OfflinePlayer owner = findPlayer(load.getOwnerUuid(), load.getOwner());
+            if (owner != null) tame_entity.setOwner(owner);
         }
 
         if (!isOldFormatEgg()) {
@@ -506,6 +569,21 @@ public class CreateMob {
     }
 
     /**
+     * 出現したときに自然に持っている物を消す。
+     * 狐の口の物とストライダーの鞍は卵化のときに地面へ落とすので、孵化したときは持たせない
+     */
+    private void clearSpawnedItems() {
+        EntityEquipment equipment = entity.getEquipment();
+        if (equipment == null) return;
+        if (entity instanceof Fox) {
+            equipment.setItemInMainHand(null);
+        }
+        if (entity instanceof Strider) {
+            equipment.setItem(EquipmentSlot.SADDLE, null);
+        }
+    }
+
+    /**
      * 子供かどうか、成長の残り時間、成長を止めた状態を戻す。記録が無い旧卵は出現したときのまま
      */
     private void createAge() {
@@ -518,13 +596,25 @@ public class CreateMob {
             }
         } else if (!(entity instanceof Animals)) {
             ageable.setAdult();
+        } else if (load.getAge() > 0) {
+            // 繁殖の待ち時間。setBreed(false) は残りに関係なく 6000tick にするので、保存した残りに直す
+            ageable.setAge(load.getAge());
         }
         if (load.getAgeLock()) {
             ageable.setAgeLock(true);
         }
     }
 
+    private void createGoat() {
+        Goat goat = (Goat) entity;
+        goat.setScreaming(load.getGoatScreaming());
+        goat.setLeftHorn(load.getGoatLeftHorn());
+        goat.setRightHorn(load.getGoatRightHorn());
+    }
+
     private void createTadpole() {
+        // 記録が無い旧卵は 0（出現したとき）のまま
+        ((Tadpole) entity).setAge(load.getAge());
         if (load.getAgeLock()) {
             PaperMobs.setAgeLock((Tadpole) entity, true);
         }
@@ -566,5 +656,12 @@ public class CreateMob {
 
     public boolean isCancel() {
         return this.cancel;
+    }
+
+    /**
+     * ほかのプラグインに出現を止められて、MOBが世界に出なかったか
+     */
+    public boolean isSpawnRejected() {
+        return this.spawnRejected;
     }
 }
